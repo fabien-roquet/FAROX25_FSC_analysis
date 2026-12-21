@@ -1,0 +1,8 @@
+* text=auto eol=lf
+# The input manifest validates original bytes, including CSV line endings.
+data/** -text
+reference/figures/** -text
+*.png -text
+*.npz -text
+*.nc -text
+*.mat -text

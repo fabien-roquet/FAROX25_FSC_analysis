@@ -1,0 +1,2541 @@
+[
+  {
+    "id": "observed_dense_transport_north_magnitude_Sv",
+    "expected": "3.38",
+    "format": ".2f",
+    "source": {
+      "table": "phase2_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "observed_dense_transport_north_magnitude_Sv"
+      }
+    },
+    "location": "Results: transports / model budget / downstream evolution"
+  },
+  {
+    "id": "observed_dense_transport_north_uncertainty_Sv",
+    "expected": "0.47",
+    "format": ".2f",
+    "source": {
+      "table": "phase2_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "observed_dense_transport_north_uncertainty_Sv"
+      }
+    },
+    "location": "Results: transports / model budget / downstream evolution"
+  },
+  {
+    "id": "observed_dense_transport_south_magnitude_Sv",
+    "expected": "2.56",
+    "format": ".2f",
+    "source": {
+      "table": "phase2_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "observed_dense_transport_south_magnitude_Sv"
+      }
+    },
+    "location": "Results: transports / model budget / downstream evolution"
+  },
+  {
+    "id": "observed_dense_transport_south_uncertainty_Sv",
+    "expected": "0.15",
+    "format": ".2f",
+    "source": {
+      "table": "phase2_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "observed_dense_transport_south_uncertainty_Sv"
+      }
+    },
+    "location": "Results: transports / model budget / downstream evolution"
+  },
+  {
+    "id": "observed_dense_transport_convergence_Sv",
+    "expected": "0.82",
+    "format": ".2f",
+    "source": {
+      "table": "phase2_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "observed_dense_transport_convergence_Sv"
+      }
+    },
+    "location": "Results: transports / model budget / downstream evolution"
+  },
+  {
+    "id": "observed_dense_transport_convergence_uncertainty_Sv",
+    "expected": "0.61",
+    "format": ".2f",
+    "source": {
+      "table": "phase2_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "observed_dense_transport_convergence_uncertainty_Sv"
+      }
+    },
+    "location": "Results: transports / model budget / downstream evolution"
+  },
+  {
+    "id": "observed_dense_transport_decrease_percent",
+    "expected": "24",
+    "format": ".0f",
+    "source": {
+      "table": "phase2_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "observed_dense_transport_decrease_percent"
+      }
+    },
+    "location": "Results: transports / model budget / downstream evolution"
+  },
+  {
+    "id": "observed_light_net_transport_minimum_Sv",
+    "expected": "2.48",
+    "format": ".2f",
+    "source": {
+      "table": "phase2_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "observed_light_net_transport_minimum_Sv"
+      }
+    },
+    "location": "Results: transports / model budget / downstream evolution"
+  },
+  {
+    "id": "observed_light_net_transport_maximum_Sv",
+    "expected": "3.21",
+    "format": ".2f",
+    "source": {
+      "table": "phase2_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "observed_light_net_transport_maximum_Sv"
+      }
+    },
+    "location": "Results: transports / model budget / downstream evolution"
+  },
+  {
+    "id": "observed_light_unidirectionality_minimum",
+    "expected": "0.27",
+    "format": ".2f",
+    "source": {
+      "table": "phase2_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "observed_light_unidirectionality_minimum"
+      }
+    },
+    "location": "Results: transports / model budget / downstream evolution"
+  },
+  {
+    "id": "observed_light_unidirectionality_maximum",
+    "expected": "0.32",
+    "format": ".2f",
+    "source": {
+      "table": "phase2_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "observed_light_unidirectionality_maximum"
+      }
+    },
+    "location": "Results: transports / model budget / downstream evolution"
+  },
+  {
+    "id": "model_unidirectionality_upstream_median",
+    "expected": "0.36",
+    "format": ".2f",
+    "source": {
+      "table": "phase2_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "model_unidirectionality_upstream_median"
+      }
+    },
+    "location": "Results: transports / model budget / downstream evolution"
+  },
+  {
+    "id": "model_unidirectionality_downstream_median",
+    "expected": "0.69",
+    "format": ".2f",
+    "source": {
+      "table": "phase2_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "model_unidirectionality_downstream_median"
+      }
+    },
+    "location": "Results: transports / model budget / downstream evolution"
+  },
+  {
+    "id": "model_dense_layer_thickness_decrease_percent",
+    "expected": "62",
+    "format": ".0f",
+    "source": {
+      "table": "phase2_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "model_dense_layer_thickness_decrease_percent"
+      }
+    },
+    "location": "Results: transports / model budget / downstream evolution"
+  },
+  {
+    "id": "model_inflow_mean_Sv",
+    "expected": "2.34",
+    "format": ".2f",
+    "source": {
+      "table": "phase2_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "model_inflow_mean_Sv"
+      }
+    },
+    "location": "Results: transports / model budget / downstream evolution"
+  },
+  {
+    "id": "model_outflow_mean_Sv",
+    "expected": "-2.42",
+    "format": ".2f",
+    "source": {
+      "table": "phase2_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "model_outflow_mean_Sv"
+      }
+    },
+    "location": "Results: transports / model budget / downstream evolution"
+  },
+  {
+    "id": "model_net_boundary_flux_mean_Sv",
+    "expected": "-0.075",
+    "format": ".3f",
+    "source": {
+      "table": "phase2_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "model_net_boundary_flux_mean_Sv"
+      }
+    },
+    "location": "Results: transports / model budget / downstream evolution"
+  },
+  {
+    "id": "model_volume_tendency_mean_Sv",
+    "expected": "0.001",
+    "format": ".3f",
+    "source": {
+      "table": "phase2_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "model_volume_tendency_mean_Sv"
+      }
+    },
+    "location": "Results: transports / model budget / downstream evolution"
+  },
+  {
+    "id": "model_budget_residual_mean_Sv",
+    "expected": "0.076",
+    "format": ".3f",
+    "source": {
+      "table": "phase2_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "model_budget_residual_mean_Sv"
+      }
+    },
+    "location": "Results: transports / model budget / downstream evolution"
+  },
+  {
+    "id": "dense_jet_core_speed_min_cm_s",
+    "expected": "27",
+    "format": ".0f",
+    "source": {
+      "table": "phase3_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "dense_jet_core_speed_min_cm_s"
+      }
+    },
+    "location": "Results: synoptic hydrography and circulation"
+  },
+  {
+    "id": "dense_jet_core_speed_max_cm_s",
+    "expected": "33",
+    "format": ".0f",
+    "source": {
+      "table": "phase3_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "dense_jet_core_speed_max_cm_s"
+      }
+    },
+    "location": "Results: synoptic hydrography and circulation"
+  },
+  {
+    "id": "dense_jet_core_depth_min_m",
+    "expected": "510",
+    "format": ".0f",
+    "source": {
+      "table": "phase3_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "dense_jet_core_depth_min_m"
+      }
+    },
+    "location": "Results: synoptic hydrography and circulation"
+  },
+  {
+    "id": "dense_jet_core_depth_max_m",
+    "expected": "800",
+    "format": ".0f",
+    "source": {
+      "table": "phase3_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "dense_jet_core_depth_max_m"
+      }
+    },
+    "location": "Results: synoptic hydrography and circulation"
+  },
+  {
+    "id": "interface_median_depth_min_m",
+    "expected": "419",
+    "format": ".0f",
+    "source": {
+      "table": "phase3_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "interface_median_depth_min_m"
+      }
+    },
+    "location": "Results: synoptic hydrography and circulation"
+  },
+  {
+    "id": "interface_median_depth_max_m",
+    "expected": "526",
+    "format": ".0f",
+    "source": {
+      "table": "phase3_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "interface_median_depth_max_m"
+      }
+    },
+    "location": "Results: synoptic hydrography and circulation"
+  },
+  {
+    "id": "section_adt_range_min_cm",
+    "expected": "10",
+    "format": ".0f",
+    "source": {
+      "table": "phase3_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "section_adt_range_min_cm"
+      }
+    },
+    "location": "Results: synoptic hydrography and circulation"
+  },
+  {
+    "id": "section_adt_range_max_cm",
+    "expected": "17",
+    "format": ".0f",
+    "source": {
+      "table": "phase3_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "section_adt_range_max_cm"
+      }
+    },
+    "location": "Results: synoptic hydrography and circulation"
+  },
+  {
+    "id": "observed_sigma0_threshold_kg_m3",
+    "expected": "27.8",
+    "format": ".1f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "observed_sigma0_threshold_kg_m3"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "model_equivalent_sigma0_threshold_kg_m3",
+    "expected": "27.675",
+    "format": ".3f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "model_equivalent_sigma0_threshold_kg_m3"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "hydrographic_optimum_sigma0_kg_m3",
+    "expected": "27.675",
+    "format": ".3f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "hydrographic_optimum_sigma0_kg_m3"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "model_equivalent_annual_pooled_interface_bias_m",
+    "expected": "0",
+    "format": ".0f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "model_equivalent_annual_pooled_interface_bias_m"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "model_equivalent_annual_pooled_interface_rmse_m",
+    "expected": "61.9",
+    "format": ".1f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "model_equivalent_annual_pooled_interface_rmse_m"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "annual_temperature_correlation_minimum",
+    "expected": "0.96",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "annual_temperature_correlation_minimum"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "annual_temperature_correlation_maximum",
+    "expected": "0.98",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "annual_temperature_correlation_maximum"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "annual_salinity_correlation_minimum",
+    "expected": "0.87",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "annual_salinity_correlation_minimum"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "annual_salinity_correlation_maximum",
+    "expected": "0.94",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "annual_salinity_correlation_maximum"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "annual_sigma0_correlation_minimum",
+    "expected": "0.95",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "annual_sigma0_correlation_minimum"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "annual_sigma0_correlation_maximum",
+    "expected": "0.98",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "annual_sigma0_correlation_maximum"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "annual_sigma0_bias_minimum_kg_m3",
+    "expected": "-0.15",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "annual_sigma0_bias_minimum_kg_m3"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "annual_sigma0_bias_maximum_kg_m3",
+    "expected": "-0.09",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "annual_sigma0_bias_maximum_kg_m3"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "annual_velocity_correlation_minimum",
+    "expected": "0.55",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "annual_velocity_correlation_minimum"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "annual_velocity_correlation_maximum",
+    "expected": "0.75",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "annual_velocity_correlation_maximum"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "annual_velocity_rmse_minimum_cm_s",
+    "expected": "10.7",
+    "format": ".1f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "annual_velocity_rmse_minimum_cm_s"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "annual_velocity_rmse_maximum_cm_s",
+    "expected": "16.5",
+    "format": ".1f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "annual_velocity_rmse_maximum_cm_s"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "annual_interface_bias_minimum_m",
+    "expected": "-22",
+    "format": ".0f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "annual_interface_bias_minimum_m"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "annual_interface_bias_maximum_m",
+    "expected": "55",
+    "format": ".0f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "annual_interface_bias_maximum_m"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "observed_interface_column_fraction_minimum",
+    "expected": "89",
+    "format": ".0f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "observed_interface_column_fraction_minimum"
+      },
+      "scale": 100
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "observed_interface_column_fraction_maximum",
+    "expected": "99",
+    "format": ".0f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "observed_interface_column_fraction_maximum"
+      },
+      "scale": 100
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "model_interface_column_fraction_minimum",
+    "expected": "75",
+    "format": ".0f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "model_interface_column_fraction_minimum"
+      },
+      "scale": 100
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "model_interface_column_fraction_maximum",
+    "expected": "86",
+    "format": ".0f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "model_interface_column_fraction_maximum"
+      },
+      "scale": 100
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "annual_dense_net_transport_std_minimum_Sv",
+    "expected": "1.51",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "annual_dense_net_transport_std_minimum_Sv"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "annual_dense_net_transport_std_maximum_Sv",
+    "expected": "2.28",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "annual_dense_net_transport_std_maximum_Sv"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "july_dense_net_transport_std_minimum_Sv",
+    "expected": "0.60",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "july_dense_net_transport_std_minimum_Sv"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "july_dense_net_transport_std_maximum_Sv",
+    "expected": "1.21",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "july_dense_net_transport_std_maximum_Sv"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "observed_net_inside_annual_p10_p90_count",
+    "expected": "4",
+    "format": ".0f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "observed_net_inside_annual_p10_p90_count"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "observed_net_inside_july_p10_p90_count",
+    "expected": "4",
+    "format": ".0f",
+    "source": {
+      "table": "phase4_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "observed_net_inside_july_p10_p90_count"
+      }
+    },
+    "location": "Methods: model threshold; Results: eNATL60 comparison"
+  },
+  {
+    "id": "ssh_regression_intercept_m",
+    "expected": "570.7",
+    "format": ".1f",
+    "source": {
+      "table": "phase6_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "ssh_regression_intercept_m"
+      }
+    },
+    "location": "Results: observed SSH and storage"
+  },
+  {
+    "id": "ssh_regression_slope_m_per_m",
+    "expected": "933.3",
+    "format": ".1f",
+    "source": {
+      "table": "phase6_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "ssh_regression_slope_m_per_m"
+      }
+    },
+    "location": "Results: observed SSH and storage"
+  },
+  {
+    "id": "ssh_regression_pearson_r",
+    "expected": "0.667",
+    "format": ".3f",
+    "source": {
+      "table": "phase6_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "ssh_regression_pearson_r"
+      }
+    },
+    "location": "Results: observed SSH and storage"
+  },
+  {
+    "id": "ssh_regression_r_squared",
+    "expected": "0.445",
+    "format": ".3f",
+    "source": {
+      "table": "phase6_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "ssh_regression_r_squared"
+      }
+    },
+    "location": "Results: observed SSH and storage"
+  },
+  {
+    "id": "ssh_regression_rmse_m",
+    "expected": "46.6",
+    "format": ".1f",
+    "source": {
+      "table": "phase6_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "ssh_regression_rmse_m"
+      }
+    },
+    "location": "Results: observed SSH and storage"
+  },
+  {
+    "id": "ssh_regression_native_cast_count",
+    "expected": "48",
+    "format": ".0f",
+    "source": {
+      "table": "phase6_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "ssh_regression_native_cast_count"
+      }
+    },
+    "location": "Results: observed SSH and storage"
+  },
+  {
+    "id": "ssh_regression_depth_change_per_cm_m",
+    "expected": "9.3",
+    "format": ".1f",
+    "source": {
+      "table": "phase6_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "ssh_regression_depth_change_per_cm_m"
+      }
+    },
+    "location": "Results: observed SSH and storage"
+  },
+  {
+    "id": "observed_total_volume_tendency_Sv",
+    "expected": "0.44",
+    "format": ".2f",
+    "source": {
+      "table": "phase6_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "observed_total_volume_tendency_Sv"
+      }
+    },
+    "location": "Results: observed SSH and storage"
+  },
+  {
+    "id": "observed_total_volume_tendency_uncertainty_Sv",
+    "expected": "0.09",
+    "format": ".2f",
+    "source": {
+      "table": "phase6_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "observed_total_volume_tendency_uncertainty_Sv"
+      }
+    },
+    "location": "Results: observed SSH and storage"
+  },
+  {
+    "id": "observed_total_budget_residual_Sv",
+    "expected": "-0.38",
+    "format": ".2f",
+    "source": {
+      "table": "phase6_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "observed_total_budget_residual_Sv"
+      }
+    },
+    "location": "Results: observed SSH and storage"
+  },
+  {
+    "id": "observed_total_budget_residual_uncertainty_Sv",
+    "expected": "0.62",
+    "format": ".2f",
+    "source": {
+      "table": "phase6_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "observed_total_budget_residual_uncertainty_Sv"
+      }
+    },
+    "location": "Results: observed SSH and storage"
+  },
+  {
+    "id": "ssh_correlation_caption",
+    "expected": "0.67",
+    "format": ".2f",
+    "source": {
+      "table": "phase6_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "ssh_regression_pearson_r"
+      }
+    },
+    "location": "Figure 7 caption"
+  },
+  {
+    "id": "duacs_daily_tendency_correlation",
+    "expected": "-0.087",
+    "format": ".3f",
+    "source": {
+      "table": "phase5_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "duacs_daily_tendency_correlation"
+      }
+    },
+    "location": "Results: eNATL60/DUACS tendency and volume comparison"
+  },
+  {
+    "id": "duacs_daily_tendency_rmse_Sv",
+    "expected": "1.398",
+    "format": ".3f",
+    "source": {
+      "table": "phase5_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "duacs_daily_tendency_rmse_Sv"
+      }
+    },
+    "location": "Results: eNATL60/DUACS tendency and volume comparison"
+  },
+  {
+    "id": "duacs_tendency_standard_deviation_Sv",
+    "expected": "0.871",
+    "format": ".3f",
+    "source": {
+      "table": "phase5_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "duacs_tendency_standard_deviation_Sv"
+      }
+    },
+    "location": "Results: eNATL60/DUACS tendency and volume comparison"
+  },
+  {
+    "id": "duacs_daily_volume_correlation",
+    "expected": "0.52",
+    "format": ".2f",
+    "source": {
+      "table": "phase5_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "duacs_daily_volume_correlation"
+      }
+    },
+    "location": "Results: eNATL60/DUACS tendency and volume comparison"
+  },
+  {
+    "id": "duacs_model_volume_amplitude_difference_percent",
+    "expected": "6",
+    "format": ".0f",
+    "source": {
+      "table": "phase5_manuscript_statistics.csv",
+      "column": "value",
+      "where": {
+        "statistic": "duacs_daily_volume_standard_deviation_ratio"
+      },
+      "offset": -1,
+      "scale": 100
+    },
+    "location": "Results: model and satellite volume"
+  },
+  {
+    "id": "FSC_North_observed_dense_transport",
+    "expected": "3.38",
+    "format": ".2f",
+    "source": {
+      "table": "observed_transport_components.csv",
+      "column": "dense_net_Sv",
+      "where": {
+        "section_id": "FSC_North"
+      },
+      "absolute": true
+    },
+    "location": "Results: layer volume transports"
+  },
+  {
+    "id": "FSC_North_observed_dense_U",
+    "expected": "0.37",
+    "format": ".2f",
+    "source": {
+      "table": "observed_transport_components.csv",
+      "column": "dense_unidirectionality",
+      "where": {
+        "section_id": "FSC_North"
+      }
+    },
+    "location": "Results: layer volume transports"
+  },
+  {
+    "id": "FSC_NF_observed_dense_transport",
+    "expected": "2.96",
+    "format": ".2f",
+    "source": {
+      "table": "observed_transport_components.csv",
+      "column": "dense_net_Sv",
+      "where": {
+        "section_id": "FSC_NF"
+      },
+      "absolute": true
+    },
+    "location": "Results: layer volume transports"
+  },
+  {
+    "id": "FSC_NF_observed_dense_U",
+    "expected": "0.60",
+    "format": ".2f",
+    "source": {
+      "table": "observed_transport_components.csv",
+      "column": "dense_unidirectionality",
+      "where": {
+        "section_id": "FSC_NF"
+      }
+    },
+    "location": "Results: layer volume transports"
+  },
+  {
+    "id": "FSC_Center_observed_dense_transport",
+    "expected": "2.84",
+    "format": ".2f",
+    "source": {
+      "table": "observed_transport_components.csv",
+      "column": "dense_net_Sv",
+      "where": {
+        "section_id": "FSC_Center"
+      },
+      "absolute": true
+    },
+    "location": "Results: layer volume transports"
+  },
+  {
+    "id": "FSC_Center_observed_dense_U",
+    "expected": "0.45",
+    "format": ".2f",
+    "source": {
+      "table": "observed_transport_components.csv",
+      "column": "dense_unidirectionality",
+      "where": {
+        "section_id": "FSC_Center"
+      }
+    },
+    "location": "Results: layer volume transports"
+  },
+  {
+    "id": "FSC_South_observed_dense_transport",
+    "expected": "2.56",
+    "format": ".2f",
+    "source": {
+      "table": "observed_transport_components.csv",
+      "column": "dense_net_Sv",
+      "where": {
+        "section_id": "FSC_South"
+      },
+      "absolute": true
+    },
+    "location": "Results: layer volume transports"
+  },
+  {
+    "id": "FSC_South_observed_dense_U",
+    "expected": "0.53",
+    "format": ".2f",
+    "source": {
+      "table": "observed_transport_components.csv",
+      "column": "dense_unidirectionality",
+      "where": {
+        "section_id": "FSC_South"
+      }
+    },
+    "location": "Results: layer volume transports"
+  },
+  {
+    "id": "FSC_North_usable_vmp_station_count",
+    "expected": "13",
+    "format": ".0f",
+    "source": {
+      "table": "vmp_ctd_coverage_summary.csv",
+      "column": "stage4_usable_vmp_station_count",
+      "where": {
+        "section_key": "FSC_North"
+      }
+    },
+    "location": "Methods/Results: VMP sampling"
+  },
+  {
+    "id": "FSC_NF_usable_vmp_station_count",
+    "expected": "9",
+    "format": ".0f",
+    "source": {
+      "table": "vmp_ctd_coverage_summary.csv",
+      "column": "stage4_usable_vmp_station_count",
+      "where": {
+        "section_key": "FSC_NF"
+      }
+    },
+    "location": "Methods/Results: VMP sampling"
+  },
+  {
+    "id": "FSC_Center_usable_vmp_station_count",
+    "expected": "3",
+    "format": ".0f",
+    "source": {
+      "table": "vmp_ctd_coverage_summary.csv",
+      "column": "stage4_usable_vmp_station_count",
+      "where": {
+        "section_key": "FSC_Center"
+      }
+    },
+    "location": "Methods/Results: VMP sampling"
+  },
+  {
+    "id": "FSC_South_usable_vmp_station_count",
+    "expected": "0",
+    "format": ".0f",
+    "source": {
+      "table": "vmp_ctd_coverage_summary.csv",
+      "column": "stage4_usable_vmp_station_count",
+      "where": {
+        "section_key": "FSC_South"
+      }
+    },
+    "location": "Methods/Results: VMP sampling"
+  },
+  {
+    "id": "ALL_usable_vmp_station_count",
+    "expected": "25",
+    "format": ".0f",
+    "source": {
+      "table": "vmp_ctd_coverage_summary.csv",
+      "column": "stage4_usable_vmp_station_count",
+      "where": {
+        "section_key": "ALL"
+      }
+    },
+    "location": "Methods/Results: VMP sampling"
+  },
+  {
+    "id": "vmp_maximum_depth",
+    "expected": "973",
+    "format": ".0f",
+    "source": {
+      "table": "vmp_ctd_coverage_summary.csv",
+      "column": "maximum_supported_depth_m",
+      "where": {
+        "section_key": "ALL"
+      }
+    },
+    "location": "Results: direct mixing"
+  },
+  {
+    "id": "vmp_minimum_bottom_clearance",
+    "expected": "8.5",
+    "format": ".1f",
+    "source": {
+      "table": "vmp_ctd_coverage_summary.csv",
+      "column": "minimum_bottom_clearance_m",
+      "where": {
+        "section_key": "ALL"
+      }
+    },
+    "location": "Results: direct mixing"
+  },
+  {
+    "id": "vmp_pycnocline_station_count",
+    "expected": "16",
+    "format": ".0f",
+    "source": {
+      "table": "vmp_sampled_region_mixing.csv",
+      "column": "station_count",
+      "where": {
+        "region": "pycnocline"
+      }
+    },
+    "location": "Results: direct mixing"
+  },
+  {
+    "id": "vmp_pycnocline_epsilon",
+    "expected": "2.66e-09",
+    "format": ".2e",
+    "source": {
+      "table": "vmp_sampled_region_mixing.csv",
+      "column": "epsilon_equal_section_mean_w_kg",
+      "where": {
+        "region": "pycnocline"
+      }
+    },
+    "location": "Results: direct mixing"
+  },
+  {
+    "id": "vmp_pycnocline_epsilon_ci_low",
+    "expected": "1.87e-09",
+    "format": ".2e",
+    "source": {
+      "table": "vmp_sampled_region_mixing.csv",
+      "column": "epsilon_ci95_low_w_kg",
+      "where": {
+        "region": "pycnocline"
+      }
+    },
+    "location": "Results: direct mixing"
+  },
+  {
+    "id": "vmp_pycnocline_epsilon_ci_high",
+    "expected": "3.65e-09",
+    "format": ".2e",
+    "source": {
+      "table": "vmp_sampled_region_mixing.csv",
+      "column": "epsilon_ci95_high_w_kg",
+      "where": {
+        "region": "pycnocline"
+      }
+    },
+    "location": "Results: direct mixing"
+  },
+  {
+    "id": "vmp_pycnocline_Krho",
+    "expected": "2.09e-05",
+    "format": ".2e",
+    "source": {
+      "table": "vmp_sampled_region_mixing.csv",
+      "column": "representative_k_rho_m2_s",
+      "where": {
+        "region": "pycnocline"
+      }
+    },
+    "location": "Results: direct mixing"
+  },
+  {
+    "id": "vmp_pycnocline_Krho_ci_low",
+    "expected": "1.55e-05",
+    "format": ".2e",
+    "source": {
+      "table": "vmp_sampled_region_mixing.csv",
+      "column": "representative_k_rho_ci95_low_m2_s",
+      "where": {
+        "region": "pycnocline"
+      }
+    },
+    "location": "Results: direct mixing"
+  },
+  {
+    "id": "vmp_pycnocline_Krho_ci_high",
+    "expected": "2.70e-05",
+    "format": ".2e",
+    "source": {
+      "table": "vmp_sampled_region_mixing.csv",
+      "column": "representative_k_rho_ci95_high_m2_s",
+      "where": {
+        "region": "pycnocline"
+      }
+    },
+    "location": "Results: direct mixing"
+  },
+  {
+    "id": "bulk_N2",
+    "expected": "2.38e-05",
+    "format": ".2e",
+    "source": {
+      "table": "observed_bulk_mixing_zero_storage.csv",
+      "column": "N2",
+      "where": {
+        "is_total": true
+      }
+    },
+    "location": "Methods/Results: bulk mixing"
+  },
+  {
+    "id": "bulk_delta_b",
+    "expected": "2.38e-03",
+    "format": ".2e",
+    "source": {
+      "table": "observed_bulk_mixing_zero_storage.csv",
+      "column": "delta_b_m_s2",
+      "where": {
+        "is_total": true
+      }
+    },
+    "location": "Methods/Results: bulk mixing"
+  },
+  {
+    "id": "bulk_equivalent_delta_sigma0",
+    "expected": "0.249",
+    "format": ".3f",
+    "source": {
+      "table": "observed_bulk_mixing_zero_storage.csv",
+      "column": "delta_sigma_equivalent_kg_m3",
+      "where": {
+        "is_total": true
+      }
+    },
+    "location": "Methods/Results: bulk mixing"
+  },
+  {
+    "id": "bulk_delta_H",
+    "expected": "100",
+    "format": ".0f",
+    "source": {
+      "table": "observed_bulk_mixing_zero_storage.csv",
+      "column": "delta_H_m",
+      "where": {
+        "is_total": true
+      }
+    },
+    "location": "Methods/Results: bulk mixing"
+  },
+  {
+    "id": "bulk_required_epsilon",
+    "expected": "3.50e-07",
+    "format": ".2e",
+    "source": {
+      "table": "observed_bulk_mixing_zero_storage.csv",
+      "column": "eps",
+      "where": {
+        "is_total": true
+      }
+    },
+    "location": "Methods/Results: bulk mixing"
+  },
+  {
+    "id": "bulk_required_Krho",
+    "expected": "2.94e-03",
+    "format": ".2e",
+    "source": {
+      "table": "observed_bulk_mixing_zero_storage.csv",
+      "column": "K",
+      "where": {
+        "is_total": true
+      }
+    },
+    "location": "Methods/Results: bulk mixing"
+  },
+  {
+    "id": "bulk_required_direct_epsilon_factor",
+    "expected": "131",
+    "format": ".0f",
+    "source": {
+      "ratio": [
+        {
+          "table": "observed_bulk_mixing_zero_storage.csv",
+          "column": "eps",
+          "where": {
+            "is_total": true
+          }
+        },
+        {
+          "table": "vmp_sampled_region_mixing.csv",
+          "column": "epsilon_equal_section_mean_w_kg",
+          "where": {
+            "region": "pycnocline"
+          }
+        }
+      ]
+    },
+    "location": "Results/Conclusions: mixing factor"
+  },
+  {
+    "id": "model_budget_sample_size",
+    "expected": "363",
+    "format": ".0f",
+    "source": {
+      "table": "enatl60_budget_temporal_discretization_diagnostics.csv",
+      "column": "sample_size",
+      "where": {
+        "scheme": "native_daily"
+      }
+    },
+    "location": "Results: model budget"
+  },
+  {
+    "id": "model_budget_qnet_standard_deviation_Sv",
+    "expected": "1.108",
+    "format": ".3f",
+    "source": {
+      "table": "enatl60_budget_temporal_discretization_diagnostics.csv",
+      "column": "qnet_standard_deviation_Sv",
+      "where": {
+        "scheme": "native_daily"
+      }
+    },
+    "location": "Results: model budget"
+  },
+  {
+    "id": "model_budget_dvdt_standard_deviation_Sv",
+    "expected": "1.020",
+    "format": ".3f",
+    "source": {
+      "table": "enatl60_budget_temporal_discretization_diagnostics.csv",
+      "column": "dvdt_standard_deviation_Sv",
+      "where": {
+        "scheme": "native_daily"
+      }
+    },
+    "location": "Results: model budget"
+  },
+  {
+    "id": "model_budget_qnet_dvdt_correlation",
+    "expected": "0.971",
+    "format": ".3f",
+    "source": {
+      "table": "enatl60_budget_temporal_discretization_diagnostics.csv",
+      "column": "qnet_dvdt_correlation",
+      "where": {
+        "scheme": "native_daily"
+      }
+    },
+    "location": "Results: model budget"
+  },
+  {
+    "id": "model_budget_residual_standard_deviation_Sv",
+    "expected": "0.270",
+    "format": ".3f",
+    "source": {
+      "table": "enatl60_budget_temporal_discretization_diagnostics.csv",
+      "column": "residual_standard_deviation_Sv",
+      "where": {
+        "scheme": "native_daily"
+      }
+    },
+    "location": "Results: model budget"
+  },
+  {
+    "id": "budget_table_0_Qbox_Sv",
+    "expected": "0.42",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "Qbox_Sv",
+      "where": {
+        "area": "FSC_North → FSC_NF"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_0_deltaQ_sigma_Sv",
+    "expected": "0.81",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "deltaQ_sigma_Sv",
+      "where": {
+        "area": "FSC_North → FSC_NF"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_0_dVdt_window_Sv",
+    "expected": "0.28",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "dVdt_window_Sv",
+      "where": {
+        "area": "FSC_North → FSC_NF"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_0_dVdt_window_1sigma_Sv",
+    "expected": "0.08",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "dVdt_window_1sigma_Sv",
+      "where": {
+        "area": "FSC_North → FSC_NF"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_0_Q_residual_Sv",
+    "expected": "-0.14",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "Q_residual_Sv",
+      "where": {
+        "area": "FSC_North → FSC_NF"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_0_Q_residual_sigma_Sv",
+    "expected": "0.81",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "Q_residual_sigma_Sv",
+      "where": {
+        "area": "FSC_North → FSC_NF"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_1_Qbox_Sv",
+    "expected": "0.12",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "Qbox_Sv",
+      "where": {
+        "area": "FSC_NF → FSC_Center"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_1_deltaQ_sigma_Sv",
+    "expected": "0.57",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "deltaQ_sigma_Sv",
+      "where": {
+        "area": "FSC_NF → FSC_Center"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_1_dVdt_window_Sv",
+    "expected": "0.11",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "dVdt_window_Sv",
+      "where": {
+        "area": "FSC_NF → FSC_Center"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_1_dVdt_window_1sigma_Sv",
+    "expected": "0.08",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "dVdt_window_1sigma_Sv",
+      "where": {
+        "area": "FSC_NF → FSC_Center"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_1_Q_residual_Sv",
+    "expected": "-0.01",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "Q_residual_Sv",
+      "where": {
+        "area": "FSC_NF → FSC_Center"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_1_Q_residual_sigma_Sv",
+    "expected": "0.57",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "Q_residual_sigma_Sv",
+      "where": {
+        "area": "FSC_NF → FSC_Center"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_2_Qbox_Sv",
+    "expected": "0.29",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "Qbox_Sv",
+      "where": {
+        "area": "FSC_Center → FSC_South"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_2_deltaQ_sigma_Sv",
+    "expected": "0.37",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "deltaQ_sigma_Sv",
+      "where": {
+        "area": "FSC_Center → FSC_South"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_2_dVdt_window_Sv",
+    "expected": "-0.11",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "dVdt_window_Sv",
+      "where": {
+        "area": "FSC_Center → FSC_South"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_2_dVdt_window_1sigma_Sv",
+    "expected": "0.08",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "dVdt_window_1sigma_Sv",
+      "where": {
+        "area": "FSC_Center → FSC_South"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_2_Q_residual_Sv",
+    "expected": "-0.39",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "Q_residual_Sv",
+      "where": {
+        "area": "FSC_Center → FSC_South"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_2_Q_residual_sigma_Sv",
+    "expected": "0.38",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "Q_residual_sigma_Sv",
+      "where": {
+        "area": "FSC_Center → FSC_South"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_3_Qbox_Sv",
+    "expected": "0.82",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "Qbox_Sv",
+      "where": {
+        "area": "Total"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_3_deltaQ_sigma_Sv",
+    "expected": "0.61",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "deltaQ_sigma_Sv",
+      "where": {
+        "area": "Total"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_3_dVdt_window_Sv",
+    "expected": "0.44",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "dVdt_window_Sv",
+      "where": {
+        "area": "Total"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_3_dVdt_window_1sigma_Sv",
+    "expected": "0.09",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "dVdt_window_1sigma_Sv",
+      "where": {
+        "area": "Total"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_3_Q_residual_Sv",
+    "expected": "-0.38",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "Q_residual_Sv",
+      "where": {
+        "area": "Total"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "budget_table_3_Q_residual_sigma_Sv",
+    "expected": "0.62",
+    "format": ".2f",
+    "source": {
+      "table": "observed_volume_budget.csv",
+      "column": "Q_residual_sigma_Sv",
+      "where": {
+        "area": "Total"
+      }
+    },
+    "location": "Table: observed dense-layer volume budget"
+  },
+  {
+    "id": "model_table_FSC_North_0",
+    "expected": "-0.09",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_model_observation_field_metrics.csv",
+      "column": "bias",
+      "where": {
+        "section_id": "FSC_North",
+        "model_period": "annual",
+        "variable": "sigma0"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_North_1",
+    "expected": "420",
+    "format": ".0f",
+    "source": {
+      "table": "phase4_interface_comparison.csv",
+      "column": "observed_interface_depth_median_m",
+      "where": {
+        "section_id": "FSC_North",
+        "model_period": "annual"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_North_2",
+    "expected": "380",
+    "format": ".0f",
+    "source": {
+      "table": "phase4_interface_comparison.csv",
+      "column": "model_interface_depth_median_m",
+      "where": {
+        "section_id": "FSC_North",
+        "model_period": "annual"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_North_3",
+    "expected": "0.55",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_model_observation_field_metrics.csv",
+      "column": "correlation",
+      "where": {
+        "section_id": "FSC_North",
+        "model_period": "annual",
+        "variable": "normal_velocity"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_North_4",
+    "expected": "10.7",
+    "format": ".1f",
+    "source": {
+      "table": "phase4_model_observation_field_metrics.csv",
+      "column": "rmse",
+      "where": {
+        "section_id": "FSC_North",
+        "model_period": "annual",
+        "variable": "normal_velocity"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_North_5",
+    "expected": "-3.38",
+    "format": ".2f",
+    "source": {
+      "table": "observed_transport_components.csv",
+      "column": "dense_net_Sv",
+      "where": {
+        "section_id": "FSC_North"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_North_annual_model_median",
+    "expected": "-2.32",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_median",
+      "where": {
+        "section_id": "FSC_North",
+        "model_period": "annual",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_North_annual_model_p10",
+    "expected": "-4.97",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_p10",
+      "where": {
+        "section_id": "FSC_North",
+        "model_period": "annual",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_North_annual_model_p90",
+    "expected": "0.78",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_p90",
+      "where": {
+        "section_id": "FSC_North",
+        "model_period": "annual",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_North_july_model_median",
+    "expected": "-2.36",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_median",
+      "where": {
+        "section_id": "FSC_North",
+        "model_period": "july",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_North_july_model_p10",
+    "expected": "-3.53",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_p10",
+      "where": {
+        "section_id": "FSC_North",
+        "model_period": "july",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_North_july_model_p90",
+    "expected": "-0.37",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_p90",
+      "where": {
+        "section_id": "FSC_North",
+        "model_period": "july",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_NF_0",
+    "expected": "-0.10",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_model_observation_field_metrics.csv",
+      "column": "bias",
+      "where": {
+        "section_id": "FSC_NF",
+        "model_period": "annual",
+        "variable": "sigma0"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_NF_1",
+    "expected": "475",
+    "format": ".0f",
+    "source": {
+      "table": "phase4_interface_comparison.csv",
+      "column": "observed_interface_depth_median_m",
+      "where": {
+        "section_id": "FSC_NF",
+        "model_period": "annual"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_NF_2",
+    "expected": "438",
+    "format": ".0f",
+    "source": {
+      "table": "phase4_interface_comparison.csv",
+      "column": "model_interface_depth_median_m",
+      "where": {
+        "section_id": "FSC_NF",
+        "model_period": "annual"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_NF_3",
+    "expected": "0.60",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_model_observation_field_metrics.csv",
+      "column": "correlation",
+      "where": {
+        "section_id": "FSC_NF",
+        "model_period": "annual",
+        "variable": "normal_velocity"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_NF_4",
+    "expected": "11.6",
+    "format": ".1f",
+    "source": {
+      "table": "phase4_model_observation_field_metrics.csv",
+      "column": "rmse",
+      "where": {
+        "section_id": "FSC_NF",
+        "model_period": "annual",
+        "variable": "normal_velocity"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_NF_5",
+    "expected": "-2.96",
+    "format": ".2f",
+    "source": {
+      "table": "observed_transport_components.csv",
+      "column": "dense_net_Sv",
+      "where": {
+        "section_id": "FSC_NF"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_NF_annual_model_median",
+    "expected": "-2.41",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_median",
+      "where": {
+        "section_id": "FSC_NF",
+        "model_period": "annual",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_NF_annual_model_p10",
+    "expected": "-4.59",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_p10",
+      "where": {
+        "section_id": "FSC_NF",
+        "model_period": "annual",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_NF_annual_model_p90",
+    "expected": "0.31",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_p90",
+      "where": {
+        "section_id": "FSC_NF",
+        "model_period": "annual",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_NF_july_model_median",
+    "expected": "-2.40",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_median",
+      "where": {
+        "section_id": "FSC_NF",
+        "model_period": "july",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_NF_july_model_p10",
+    "expected": "-3.56",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_p10",
+      "where": {
+        "section_id": "FSC_NF",
+        "model_period": "july",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_NF_july_model_p90",
+    "expected": "-0.86",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_p90",
+      "where": {
+        "section_id": "FSC_NF",
+        "model_period": "july",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_Center_0",
+    "expected": "-0.15",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_model_observation_field_metrics.csv",
+      "column": "bias",
+      "where": {
+        "section_id": "FSC_Center",
+        "model_period": "annual",
+        "variable": "sigma0"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_Center_1",
+    "expected": "431",
+    "format": ".0f",
+    "source": {
+      "table": "phase4_interface_comparison.csv",
+      "column": "observed_interface_depth_median_m",
+      "where": {
+        "section_id": "FSC_Center",
+        "model_period": "annual"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_Center_2",
+    "expected": "459",
+    "format": ".0f",
+    "source": {
+      "table": "phase4_interface_comparison.csv",
+      "column": "model_interface_depth_median_m",
+      "where": {
+        "section_id": "FSC_Center",
+        "model_period": "annual"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_Center_3",
+    "expected": "0.75",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_model_observation_field_metrics.csv",
+      "column": "correlation",
+      "where": {
+        "section_id": "FSC_Center",
+        "model_period": "annual",
+        "variable": "normal_velocity"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_Center_4",
+    "expected": "13.0",
+    "format": ".1f",
+    "source": {
+      "table": "phase4_model_observation_field_metrics.csv",
+      "column": "rmse",
+      "where": {
+        "section_id": "FSC_Center",
+        "model_period": "annual",
+        "variable": "normal_velocity"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_Center_5",
+    "expected": "-2.84",
+    "format": ".2f",
+    "source": {
+      "table": "observed_transport_components.csv",
+      "column": "dense_net_Sv",
+      "where": {
+        "section_id": "FSC_Center"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_Center_annual_model_median",
+    "expected": "-2.32",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_median",
+      "where": {
+        "section_id": "FSC_Center",
+        "model_period": "annual",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_Center_annual_model_p10",
+    "expected": "-4.53",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_p10",
+      "where": {
+        "section_id": "FSC_Center",
+        "model_period": "annual",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_Center_annual_model_p90",
+    "expected": "0.12",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_p90",
+      "where": {
+        "section_id": "FSC_Center",
+        "model_period": "annual",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_Center_july_model_median",
+    "expected": "-2.38",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_median",
+      "where": {
+        "section_id": "FSC_Center",
+        "model_period": "july",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_Center_july_model_p10",
+    "expected": "-3.48",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_p10",
+      "where": {
+        "section_id": "FSC_Center",
+        "model_period": "july",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_Center_july_model_p90",
+    "expected": "-1.22",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_p90",
+      "where": {
+        "section_id": "FSC_Center",
+        "model_period": "july",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_South_0",
+    "expected": "-0.11",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_model_observation_field_metrics.csv",
+      "column": "bias",
+      "where": {
+        "section_id": "FSC_South",
+        "model_period": "annual",
+        "variable": "sigma0"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_South_1",
+    "expected": "528",
+    "format": ".0f",
+    "source": {
+      "table": "phase4_interface_comparison.csv",
+      "column": "observed_interface_depth_median_m",
+      "where": {
+        "section_id": "FSC_South",
+        "model_period": "annual"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_South_2",
+    "expected": "525",
+    "format": ".0f",
+    "source": {
+      "table": "phase4_interface_comparison.csv",
+      "column": "model_interface_depth_median_m",
+      "where": {
+        "section_id": "FSC_South",
+        "model_period": "annual"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_South_3",
+    "expected": "0.55",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_model_observation_field_metrics.csv",
+      "column": "correlation",
+      "where": {
+        "section_id": "FSC_South",
+        "model_period": "annual",
+        "variable": "normal_velocity"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_South_4",
+    "expected": "16.5",
+    "format": ".1f",
+    "source": {
+      "table": "phase4_model_observation_field_metrics.csv",
+      "column": "rmse",
+      "where": {
+        "section_id": "FSC_South",
+        "model_period": "annual",
+        "variable": "normal_velocity"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_South_5",
+    "expected": "-2.56",
+    "format": ".2f",
+    "source": {
+      "table": "observed_transport_components.csv",
+      "column": "dense_net_Sv",
+      "where": {
+        "section_id": "FSC_South"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_South_annual_model_median",
+    "expected": "-2.25",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_median",
+      "where": {
+        "section_id": "FSC_South",
+        "model_period": "annual",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_South_annual_model_p10",
+    "expected": "-4.28",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_p10",
+      "where": {
+        "section_id": "FSC_South",
+        "model_period": "annual",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_South_annual_model_p90",
+    "expected": "-0.29",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_p90",
+      "where": {
+        "section_id": "FSC_South",
+        "model_period": "annual",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_South_july_model_median",
+    "expected": "-2.32",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_median",
+      "where": {
+        "section_id": "FSC_South",
+        "model_period": "july",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_South_july_model_p10",
+    "expected": "-3.04",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_p10",
+      "where": {
+        "section_id": "FSC_South",
+        "model_period": "july",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "model_table_FSC_South_july_model_p90",
+    "expected": "-1.57",
+    "format": ".2f",
+    "source": {
+      "table": "phase4_transport_distribution_comparison.csv",
+      "column": "model_p90",
+      "where": {
+        "section_id": "FSC_South",
+        "model_period": "july",
+        "layer": "dense",
+        "component": "net_transport_sv"
+      }
+    },
+    "location": "Table: eNATL60–FAROX25 comparison"
+  },
+  {
+    "id": "configured_observed_sigma0",
+    "expected": "27.8",
+    "format": ".1f",
+    "source": {
+      "config": "observations",
+      "keys": [
+        "analysis",
+        "sigma0_threshold_kg_m3"
+      ]
+    },
+    "location": "Methods: prescribed parameter"
+  },
+  {
+    "id": "configured_model_sigma0",
+    "expected": "27.675",
+    "format": ".3f",
+    "source": {
+      "config": "enatl",
+      "keys": [
+        "analysis",
+        "model_equivalent_sigma0_threshold_kg_m3"
+      ]
+    },
+    "location": "Methods: prescribed parameter"
+  },
+  {
+    "id": "configured_Gamma",
+    "expected": "0.2",
+    "format": ".1f",
+    "source": {
+      "config": "observations",
+      "keys": [
+        "analysis",
+        "mixing_efficiency"
+      ]
+    },
+    "location": "Methods: prescribed parameter"
+  },
+  {
+    "id": "configured_velocity_uncertainty",
+    "expected": "0.036",
+    "format": ".3f",
+    "source": {
+      "config": "observations",
+      "keys": [
+        "analysis",
+        "velocity_uncertainty_m_s"
+      ]
+    },
+    "location": "Methods: prescribed parameter"
+  },
+  {
+    "id": "configured_VMP_pycnocline_half_width",
+    "expected": "50",
+    "format": ".0f",
+    "source": {
+      "config": "vmp",
+      "keys": [
+        "mixing",
+        "pycnocline_half_width_m"
+      ]
+    },
+    "location": "Methods: prescribed parameter"
+  },
+  {
+    "id": "configured_VMP_bootstrap_replicates",
+    "expected": "5000",
+    "format": ".0f",
+    "source": {
+      "config": "vmp",
+      "keys": [
+        "mixing",
+        "bootstrap_replicates"
+      ]
+    },
+    "location": "Methods: prescribed parameter"
+  },
+  {
+    "id": "survey_span_days",
+    "expected": "5",
+    "format": ".0f",
+    "source": {
+      "occupation_span": true
+    },
+    "location": "Methods/Results: study occupation period"
+  }
+]

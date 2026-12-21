@@ -1,0 +1,62 @@
+[analysis]
+start_date = "2009-07-01"
+end_date = "2010-06-30"
+# FAROX25 observations retain their independently configured sigma0 = 27.8
+# definition. The eNATL60 threshold is the hydrographic optimum obtained by
+# minimizing annual pooled interface-depth RMSE on the four exact sections.
+# Only this model threshold is retained in the heavy caches.
+model_equivalent_sigma0_threshold_kg_m3 = 27.675
+equation_of_state = "teos10"
+downstream_bins = 40
+force_recompute = false
+
+[density_threshold_calibration]
+# Hydrography-only scan used after exact-section processing. It does not tune
+# the threshold against transport or budget diagnostics.
+candidate_min_kg_m3 = 27.55
+candidate_max_kg_m3 = 27.85
+candidate_step_kg_m3 = 0.005
+selection_period = "annual"
+selection_metric = "pooled_interface_depth_rmse_m"
+selection_rule = "use the annual pooled interface-depth RMSE optimum"
+
+[section_comparison]
+# The exact processed FAROX25 station-bounded polylines are resampled at this
+# spacing before the model is sampled. Model fields remain on their native
+# vertical levels in the cache; comparison products are interpolated to the
+# common vertical grid below.
+schema_version = 4
+horizontal_spacing_km = 1.0
+comparison_depth_min_m = 0.0
+comparison_depth_max_m = 1700.0
+comparison_depth_step_m = 10.0
+july_months = [7]
+interpolation_order = 1
+crop_buffer_degrees = 0.25
+minimum_valid_day_fraction = 0.80
+geometry_source = "processed_station_span"
+velocity_destagger = "arithmetic_face_to_t_point"
+velocity_rotation = "local_model_i_axis_to_east_north"
+horizontal_quadrature = "trapezoidal_point_weights"
+comparison_mask = "joint_finite_model_observation"
+
+[control_volume]
+A = [-0.82, 61.63]
+B = [-3.70, 62.28]
+C = [-4.20, 60.20]
+D = [-5.80, 61.00]
+
+[data]
+# Repository-relative paths are resolved from the project root. This default is
+# intended to be an ignored symbolic link to the external model archive.
+path = "data/enatl60"
+daily_file_stem = "eNATL60FAROE-BLBT02_yYYYYmMMdDD"
+horizontal_mesh = "mesh_hgr_eNATL60FAROE_3.6.nc"
+vertical_mesh = "mesh_zgr_eNATL60FAROE_3.6.nc"
+mask = "mask_eNATL60FAROE_3.6.nc"
+
+[ssh_proxy]
+schema_version = 1
+daily_file_suffix = "1d_SSH.nc"
+variable = "sossheig"
+observed_regression_table = "observed_ssh_pycnocline_regression.csv"

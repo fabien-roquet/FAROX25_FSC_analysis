@@ -1,0 +1,515 @@
+{
+  "manuscript": {
+    "version": "FAROX25_FSC_v4",
+    "source_sha256": "af4c72e991876db329b9e2afe3c977e54a270689764b56f621e31a82e03cfc8c",
+    "figures": [
+      "fig01_regional_context.png",
+      "fig02_farox25_section_locations_occupations.png",
+      "fig03_observed_velocity.png",
+      "fig04_mean_adt_surface_velocity.png",
+      "fig05_transport_recirculation.png",
+      "fig06_bulk_mixing.png",
+      "fig07_ssh_proxy.png",
+      "fig08_observed_volume_budget.png",
+      "fig09_model_crosssections.png",
+      "fig10_model_budget.png",
+      "fig11_along_channel.png"
+    ]
+  },
+  "analysis_revision": {
+    "id": "2026-11-13-a6-maps",
+    "baseline_manuscript": "FAROX25_FSC_v4",
+    "manuscript_modified": false,
+    "description": "Adopted VMP and observed geometry revisions, plus shared bathymetry scale and clearer Figure 1/2 labels; no A6 numerical changes",
+    "metadata_document": "docs/revision_metadata.md",
+    "number_expectation_overrides": {
+      "FSC_North_usable_vmp_station_count": "14",
+      "FSC_NF_usable_vmp_station_count": "10",
+      "FSC_Center_usable_vmp_station_count": "4",
+      "ALL_usable_vmp_station_count": "28"
+    },
+    "figure_reference_overrides": {
+      "fig02": "reference/figures/revisions/2026-11-13-a6/fig02_farox25_section_locations_occupations.png",
+      "fig01": "reference/figures/revisions/2026-11-13-a6/fig01_regional_context.png"
+    },
+    "additional_number_checks": [
+      {
+        "id": "revision_acquired_vmp_profile_count",
+        "expected": "30",
+        "source": {
+          "table": "vmp_ctd_coverage_summary.csv",
+          "column": "acquired_vmp_profile_count",
+          "where": {
+            "section_key": "ALL"
+          }
+        },
+        "format": ".0f",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_acquired_vmp_station_count",
+        "expected": "29",
+        "source": {
+          "table": "vmp_ctd_coverage_summary.csv",
+          "column": "acquired_vmp_station_count",
+          "where": {
+            "section_key": "ALL"
+          }
+        },
+        "format": ".0f",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_stage4_usable_vmp_profile_count",
+        "expected": "29",
+        "source": {
+          "table": "vmp_ctd_coverage_summary.csv",
+          "column": "stage4_usable_vmp_profile_count",
+          "where": {
+            "section_key": "ALL"
+          }
+        },
+        "format": ".0f",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_stage4_retained_bin_count",
+        "expected": "5352",
+        "source": {
+          "table": "vmp_ctd_coverage_summary.csv",
+          "column": "stage4_retained_bin_count",
+          "where": {
+            "section_key": "ALL"
+          }
+        },
+        "format": ".0f",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_stations_reaching_sigma0_27_8_interface",
+        "expected": "15",
+        "source": {
+          "table": "vmp_ctd_coverage_summary.csv",
+          "column": "stations_reaching_sigma0_27_8_interface",
+          "where": {
+            "section_key": "ALL"
+          }
+        },
+        "format": ".0f",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_figure02_vmp_stations",
+        "expected": "29",
+        "source": {
+          "table": "farox25_vmp_cast_locations_figure02.csv",
+          "operation": "row_count"
+        },
+        "format": ".0f",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_resolved_mld_stations",
+        "expected": "62",
+        "source": {
+          "table": "vmp_mixed_layer_depth_by_station.csv",
+          "operation": "row_count"
+        },
+        "format": ".0f",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_mld_reference_depth_m",
+        "expected": "10",
+        "source": {
+          "config": "vmp",
+          "keys": [
+            "mixed_layer",
+            "reference_depth_m"
+          ]
+        },
+        "format": ".0f",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_mld_density_increment_kg_m3",
+        "expected": "0.03",
+        "source": {
+          "config": "vmp",
+          "keys": [
+            "mixed_layer",
+            "density_increment_kg_m3"
+          ]
+        },
+        "format": ".2f",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_mld_maximum_bracket_m",
+        "expected": "25",
+        "source": {
+          "config": "vmp",
+          "keys": [
+            "mixed_layer",
+            "maximum_bracket_m"
+          ]
+        },
+        "format": ".0f",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_all_sampled_epsilon_equal_section_mean_w_kg",
+        "expected": "1.70491e-09",
+        "source": {
+          "table": "vmp_sampled_region_mixing.csv",
+          "column": "epsilon_equal_section_mean_w_kg",
+          "where": {
+            "region": "all_sampled"
+          }
+        },
+        "format": ".5e",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_all_sampled_epsilon_ci95_low_w_kg",
+        "expected": "1.49578e-09",
+        "source": {
+          "table": "vmp_sampled_region_mixing.csv",
+          "column": "epsilon_ci95_low_w_kg",
+          "where": {
+            "region": "all_sampled"
+          }
+        },
+        "format": ".5e",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_all_sampled_epsilon_ci95_high_w_kg",
+        "expected": "1.94792e-09",
+        "source": {
+          "table": "vmp_sampled_region_mixing.csv",
+          "column": "epsilon_ci95_high_w_kg",
+          "where": {
+            "region": "all_sampled"
+          }
+        },
+        "format": ".5e",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_all_sampled_representative_k_rho_m2_s",
+        "expected": "1.87013e-05",
+        "source": {
+          "table": "vmp_sampled_region_mixing.csv",
+          "column": "representative_k_rho_m2_s",
+          "where": {
+            "region": "all_sampled"
+          }
+        },
+        "format": ".5e",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_all_sampled_station_count",
+        "expected": "28",
+        "source": {
+          "table": "vmp_sampled_region_mixing.csv",
+          "column": "station_count",
+          "where": {
+            "region": "all_sampled"
+          }
+        },
+        "format": ".0f",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_upper_layer_epsilon_equal_section_mean_w_kg",
+        "expected": "1.76439e-09",
+        "source": {
+          "table": "vmp_sampled_region_mixing.csv",
+          "column": "epsilon_equal_section_mean_w_kg",
+          "where": {
+            "region": "upper_layer"
+          }
+        },
+        "format": ".5e",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_upper_layer_epsilon_ci95_low_w_kg",
+        "expected": "1.55204e-09",
+        "source": {
+          "table": "vmp_sampled_region_mixing.csv",
+          "column": "epsilon_ci95_low_w_kg",
+          "where": {
+            "region": "upper_layer"
+          }
+        },
+        "format": ".5e",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_upper_layer_epsilon_ci95_high_w_kg",
+        "expected": "1.99747e-09",
+        "source": {
+          "table": "vmp_sampled_region_mixing.csv",
+          "column": "epsilon_ci95_high_w_kg",
+          "where": {
+            "region": "upper_layer"
+          }
+        },
+        "format": ".5e",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_upper_layer_representative_k_rho_m2_s",
+        "expected": "1.70374e-05",
+        "source": {
+          "table": "vmp_sampled_region_mixing.csv",
+          "column": "representative_k_rho_m2_s",
+          "where": {
+            "region": "upper_layer"
+          }
+        },
+        "format": ".5e",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_upper_layer_station_count",
+        "expected": "28",
+        "source": {
+          "table": "vmp_sampled_region_mixing.csv",
+          "column": "station_count",
+          "where": {
+            "region": "upper_layer"
+          }
+        },
+        "format": ".0f",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_dense_layer_epsilon_equal_section_mean_w_kg",
+        "expected": "1.83579e-09",
+        "source": {
+          "table": "vmp_sampled_region_mixing.csv",
+          "column": "epsilon_equal_section_mean_w_kg",
+          "where": {
+            "region": "dense_layer"
+          }
+        },
+        "format": ".5e",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_dense_layer_epsilon_ci95_low_w_kg",
+        "expected": "1.13470e-09",
+        "source": {
+          "table": "vmp_sampled_region_mixing.csv",
+          "column": "epsilon_ci95_low_w_kg",
+          "where": {
+            "region": "dense_layer"
+          }
+        },
+        "format": ".5e",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_dense_layer_epsilon_ci95_high_w_kg",
+        "expected": "2.74452e-09",
+        "source": {
+          "table": "vmp_sampled_region_mixing.csv",
+          "column": "epsilon_ci95_high_w_kg",
+          "where": {
+            "region": "dense_layer"
+          }
+        },
+        "format": ".5e",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_dense_layer_representative_k_rho_m2_s",
+        "expected": "2.72896e-05",
+        "source": {
+          "table": "vmp_sampled_region_mixing.csv",
+          "column": "representative_k_rho_m2_s",
+          "where": {
+            "region": "dense_layer"
+          }
+        },
+        "format": ".5e",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_dense_layer_station_count",
+        "expected": "14",
+        "source": {
+          "table": "vmp_sampled_region_mixing.csv",
+          "column": "station_count",
+          "where": {
+            "region": "dense_layer"
+          }
+        },
+        "format": ".0f",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_near_bottom_epsilon_equal_section_mean_w_kg",
+        "expected": "3.01861e-09",
+        "source": {
+          "table": "vmp_sampled_region_mixing.csv",
+          "column": "epsilon_equal_section_mean_w_kg",
+          "where": {
+            "region": "near_bottom"
+          }
+        },
+        "format": ".5e",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_near_bottom_epsilon_ci95_low_w_kg",
+        "expected": "1.68374e-09",
+        "source": {
+          "table": "vmp_sampled_region_mixing.csv",
+          "column": "epsilon_ci95_low_w_kg",
+          "where": {
+            "region": "near_bottom"
+          }
+        },
+        "format": ".5e",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_near_bottom_epsilon_ci95_high_w_kg",
+        "expected": "4.55024e-09",
+        "source": {
+          "table": "vmp_sampled_region_mixing.csv",
+          "column": "epsilon_ci95_high_w_kg",
+          "where": {
+            "region": "near_bottom"
+          }
+        },
+        "format": ".5e",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_near_bottom_representative_k_rho_m2_s",
+        "expected": "5.59146e-05",
+        "source": {
+          "table": "vmp_sampled_region_mixing.csv",
+          "column": "representative_k_rho_m2_s",
+          "where": {
+            "region": "near_bottom"
+          }
+        },
+        "format": ".5e",
+        "location": "Revision metadata: VMP scope"
+      },
+      {
+        "id": "revision_near_bottom_station_count",
+        "expected": "15",
+        "source": {
+          "table": "vmp_sampled_region_mixing.csv",
+          "column": "station_count",
+          "where": {
+            "region": "near_bottom"
+          }
+        },
+        "format": ".0f",
+        "location": "Revision metadata: VMP scope"
+      }
+    ]
+  },
+  "baseline_v4": false,
+  "python": "3.12.13",
+  "platform": "Linux-7.0.0-42-generic-x86_64-with-glibc2.43",
+  "packages": {
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "pandas": "3.0.5",
+    "matplotlib": "3.10.9",
+    "xarray": "2026.7.0",
+    "gsw": "3.6.23",
+    "cartopy": "0.25.0"
+  },
+  "elapsed_seconds": 133.329752485035,
+  "configuration_sha256": {
+    "enatl.toml": "6f4a31c9b400e92a20d7383b23ce19f610f2126fd7b9cbe535c26087df53bc3d",
+    "figure01_circulation.toml": "fb88e85c1416ecef6433456125d1d4b7fc8deb5813adefd34c939f49da00604f",
+    "map_style.toml": "89ff1f749ef4bbdf98ee2912e9c77b43cf1b28a5fa7163801ab36372d33d6d97",
+    "observations.toml": "52a921bfac9435e1ae32b653fd21559a19a800e6e9b2b0acc5fa3b0f997bf413",
+    "vmp.toml": "a88dc78ba79bd420ffa1c6f3f589b0ce4198994f473152957fa2082fb09242de"
+  },
+  "input_manifest_sha256": "4704e7e7c190ee3a151f1635a29369e8a6290e1b0d585cf9f02b4e2380b9d0db",
+  "source_sha256": {
+    "src/farox25_analysis/__init__.py": "c9c55d2ce4b6d661b033331cd9af945f57e3d5bf7dc18af7278e2ac1e35b2aa5",
+    "src/farox25_analysis/circulation.py": "92a15284a601c74bc2042537a4ad311cff768e76245dfda9cba6408ba15d5653",
+    "src/farox25_analysis/config.py": "d61d45c414997f8ed6426d397685130ed334843f94520db2a5ca421b9ab0cde3",
+    "src/farox25_analysis/control_volumes.py": "725fd4d6c212f59531394039b60f2fabcdcd93398079734efa83f281fe09ef1f",
+    "src/farox25_analysis/density_thresholds.py": "52340d19fbad4038fe80147ec22fe5416479a8b5e0207b26f49c276bec34c939",
+    "src/farox25_analysis/enatl_budget_processing.py": "72eb5dc1c0045635c2f318faf73bc4927ba7fed912957fd2dfe9813dbb72fb15",
+    "src/farox25_analysis/enatl_sections.py": "8ca4d602152aab643027b3f54ace6bf5276dcb54f5eefccd691292b34d74e824",
+    "src/farox25_analysis/manuscript/__init__.py": "09784d9895dd1dc36439f979e773181500be0d245d777226b964ad25a17b5f43",
+    "src/farox25_analysis/manuscript/compose.py": "9c69bed431e13616bc8d1121ec3c0aaed2231d2f79dd5aee7fc686289fba229a",
+    "src/farox25_analysis/manuscript/registry.py": "a06a1c5830fd2634ecdef7e9d8a397d789547ce498e3f3f2ca0fce4cbcbd1727",
+    "src/farox25_analysis/manuscript/runner.py": "a33eb3c3cea20c28c4b2428f0c80ae42af371ef4e150e907fb80d6b54eddc2a4",
+    "src/farox25_analysis/manuscript/stages/__init__.py": "901965af6d447be56eba6d961fb5fb9087a786637efdb1eba02c99048f6dcf74",
+    "src/farox25_analysis/manuscript/stages/duacs_volume_proxy.py": "11c276b1607d01950cd3e88be841dda70e4401abc60092506f98eb198e13e170",
+    "src/farox25_analysis/manuscript/stages/enatl_along_channel.py": "fd542fa02291e4765756fa95400c7c700e4da41155618c7ae940495bb1da3d89",
+    "src/farox25_analysis/manuscript/stages/enatl_budget_tables.py": "6bd69c53299f8de0544e56743cb2d47c25fd0786e63cf93954d1888623f0d34a",
+    "src/farox25_analysis/manuscript/stages/enatl_density_threshold_calibration.py": "df1bd8b7d61f01543140a39b319e6be7cd2809a4f894469fe9ff9ba6d3152aaa",
+    "src/farox25_analysis/manuscript/stages/enatl_plot_budget.py": "dc84d531ab21d860f790536701eab13785054e832c8ef787c31854b6d39bbc93",
+    "src/farox25_analysis/manuscript/stages/enatl_plot_exact_sections.py": "1efb6f08a4518caa3395a77ea94d8b142e96db089b9d6cfb43ea3bac15087be5",
+    "src/farox25_analysis/manuscript/stages/enatl_prepare_budget.py": "c0b24cd7e78f357d265d9e92d0b318f2ae1012b202ef8fe8f98802d25f730eba",
+    "src/farox25_analysis/manuscript/stages/enatl_prepare_exact_sections.py": "ff1af9b379897c4d7d5b1eae44ff36376cf73eddfec1d05f58c73943d859234e",
+    "src/farox25_analysis/manuscript/stages/enatl_section_comparison.py": "002228cc6a33ed1aeb69f6f68c05495c25ef624dee5565418d0cf140b7852bc1",
+    "src/farox25_analysis/manuscript/stages/observations_altimetry_section_compare.py": "0bf919306aff2a7ec005b657150ceb159aeef01e59d3d6f8d6fba87711ab88d6",
+    "src/farox25_analysis/manuscript/stages/observations_bulk_mixing.py": "9be20d49969fe24d8d7bf82d8cd37d72cb77e1f141935f89b21ca042c18ec0dd",
+    "src/farox25_analysis/manuscript/stages/observations_control_volume_areas.py": "dc6d67668607123f3a3f76c23ee30dbc34a34e335776c7f970cb3ba3b500958a",
+    "src/farox25_analysis/manuscript/stages/observations_layer_transport.py": "b78585edbca2038225533f4b4d66a39f89f0a439ff62a3f6bdae3c35dd5cafb6",
+    "src/farox25_analysis/manuscript/stages/observations_load_sections.py": "a730919bf1a16bd86a31901b4007ad48051212c0df3dbbd28d02a6099c291108",
+    "src/farox25_analysis/manuscript/stages/observations_phase3_diagnostics.py": "c343b4541763ffc45717076bd3f2532fa739bc5cc6a231180036ae99e0483164",
+    "src/farox25_analysis/manuscript/stages/observations_plot_cruise_adt.py": "fb79895d833d166f85022eb75254f6f3d0a081f4bd36c0a094050410c1ce0788",
+    "src/farox25_analysis/manuscript/stages/observations_plot_cruise_sampling.py": "d1d32746fa2d0be85c1bb26151b84d00e627021bb130be6fe34711b4b1cfc14c",
+    "src/farox25_analysis/manuscript/stages/observations_plot_regional_context.py": "2996b4736eecafe1116ef4cc6daf1c7dc3256563e3b737e9a3251da818831f82",
+    "src/farox25_analysis/manuscript/stages/observations_plot_synoptic_sections.py": "9274ecf54b331e07ada021bd099ce0f1b634458dc02efd5ba8a2d116913e6466",
+    "src/farox25_analysis/manuscript/stages/observations_plot_transport_unidirectionality.py": "57483ce3db24d9de937ec7d8fba6c070578f6e162df60ed64695f77e6b269820",
+    "src/farox25_analysis/manuscript/stages/observations_plot_volume_budget.py": "91b702ff2d2536b5a4cb6012dc4bf092b8b1e91c25cd1dbb897362c7b118705a",
+    "src/farox25_analysis/manuscript/stages/observations_setup.py": "7220266e1c641a6b4b334fe5262691f22b85c13cb94f838a048398ca0c6eaca2",
+    "src/farox25_analysis/manuscript/stages/observations_ssh_proxy_regression.py": "e4cbd74a80ddbec7042593d1cecdd346f61ec4f6189b09f06cb3aec56b85782d",
+    "src/farox25_analysis/manuscript/stages/observations_ssh_proxy_sections.py": "4be23ab762966b276b176ed29a4959f2ff187627cf5a41b1b56939f255292c71",
+    "src/farox25_analysis/manuscript/stages/observations_transport_components.py": "a7c765bb9ed83fcbc489d12f5947a431dd24d4cf458be0e7c67032193095ff40",
+    "src/farox25_analysis/manuscript/stages/observations_transport_reaches.py": "7f48dad6ad1f907e2fec16af4c7ec93f6814636ce59054d30d7780317418d487",
+    "src/farox25_analysis/manuscript/stages/observations_vmp_mixing.py": "8e224c1f72ebc7c14ad459ba56381fc4e024b9ddfd9d0cf9f8d40be23132f285",
+    "src/farox25_analysis/manuscript/stages/observations_volume_budget.py": "0d005feb28848a4aa8c30431b0a8179031828e6d39773a4bc380e13d66df0271",
+    "src/farox25_analysis/manuscript/stages/observations_volume_tendency.py": "12098357867330d25d32aadaafeb9035fdff9722a9766f1d4c4171ae97300d8f",
+    "src/farox25_analysis/manuscript/stages/observations_volume_timeseries.py": "a51b7ccb89ddb10aeb8c878f9e19d15bdfdba8cb38c502bd86271ecc544f957e",
+    "src/farox25_analysis/manuscript/stages/phase2_manuscript_statistics.py": "307c8c36c279ee6b78dacc4a6d149c15a896d228dc2d96140557608e8ebf47bc",
+    "src/farox25_analysis/manuscript/stages/phase4_manuscript_statistics.py": "2e12d9e56f32aa9193174a12804461d280cb9df5ceb0bf18b9f77002dca5bd2b",
+    "src/farox25_analysis/manuscript/stages/phase5_manuscript_statistics.py": "58c2a87410db08d75fe5daa113a42c89d4ca73fd124a7914b32da08cc08b64c2",
+    "src/farox25_analysis/manuscript/stages/phase6_manuscript_statistics.py": "faec4a10629934568915906a7240e140d1708db1f09d15dd0e7d20bfe5d43370",
+    "src/farox25_analysis/manuscript/stages/vmp_prepare_matched.py": "e638582b307a6c18cd676d6ba1255a5a822d9ec82f3a6069b0e4c4e4a5068408",
+    "src/farox25_analysis/map_style.py": "713d51ce2ccc10cd208ed93fddc5cc2925aa8a4685a89481c1274b20abdd1481",
+    "src/farox25_analysis/metrics.py": "b95cbf755dbf2e3f4ae14f418bc53b10e26b9d2fb5d045f07b77fb218a2882ee",
+    "src/farox25_analysis/mixed_layer.py": "d8f53313f22f0e010f1e6b8ca719d5ccb15de3c9ad74421f414ffe375c8fd798",
+    "src/farox25_analysis/paths.py": "ef38f84d9e9ccddb5b838b32829126e6deb50cc5756d92b448d3da63b9a36c05",
+    "src/farox25_analysis/plotting.py": "1a8d850106fd58de63b412ba8a7b5068713b120188d92be47a777fa34dbd6111",
+    "src/farox25_analysis/report.py": "c98f50f50a2d00747219fd797bf6178db4f0056c2725f84f86329281851c9e37",
+    "src/farox25_analysis/reproduce.py": "7cafcdcda98c19ae38f9b8d8fe43af59225ac797396e24cf16e86fbda6906ba3",
+    "src/farox25_analysis/revision.py": "d36f53294dade8a1ca02aa4b7e0ec61c4cb52c5b0921621f45c063bc5ebf288e",
+    "src/farox25_analysis/section_comparison.py": "86613282c13ee71175a76a0beade9c71f4c634ac58a300a2db6cc80520a59e20",
+    "src/farox25_analysis/section_plotting.py": "fb2bb44283cd1e41a3e5a0907a11b55c8ce39b295840f1871edd923d21f8111c",
+    "src/farox25_analysis/sections.py": "af57000a35b9d335010d41932ae9bbbfdeb6565b12932189342ecdc00460c08d",
+    "src/farox25_analysis/ssh_proxy.py": "ccc6dd752716516a72d0468e396c5c9dc5377eda61113a0f81b24d76508c11e4",
+    "src/farox25_analysis/ssh_uncertainty.py": "0a47e8a8d822c967fb1269793499097cded964062b04f39f383fc45347dbf5c0",
+    "src/farox25_analysis/tables.py": "8cb3ebebe31f4c26850bfe1adde0602a25ef4bf266e339da35f8a7655ddb3779",
+    "src/farox25_analysis/threshold_calibration.py": "e6ef222b77e242faf6ab03c60e26df8b99912624763b588666479c85c215dc39",
+    "src/farox25_analysis/transport.py": "62d03ebe3049cd77e2805df18e7e9be30b15603092b875541b250021067b4154",
+    "src/farox25_analysis/vmp.py": "d0bfd5ebb05930aeaba0ae5578aea5dd4edebf19f8813edfb48e23ebbf6c2b99",
+    "src/farox25_analysis/vmp_ctd.py": "fd6ab7c9964e776391cdbe4ccd868120c093bbd792aa2c4dc74b3ba53c03bf2b",
+    "src/farox25_analysis/vmp_dissipation.py": "58a0a61f5cc05dd5bac4063b4e8199a5c4c5868748074117577a2624c5c9e158",
+    "src/farox25_analysis/vmp_mixing.py": "2dfbcbab9a4101a6a637e1ccde29de0166228a508954cd27520e68b5cc802a3c",
+    "src/farox25_analysis/vmp_mixing_workflow.py": "7535ca7724bf1b4abc409021cc6be5308eec0bc3bb6a739220274a056d46d9c6",
+    "src/farox25_analysis/vmp_qc.py": "24e604d6589f854441b915389ac0994d551f2c282423fdb36aaebe0f4a761b38",
+    "src/farox25_analysis/workflow.py": "21412ac3ec6f0499e86d1595a2263ea8c97355915a4da868990c60f87f1ca7c6"
+  }
+}

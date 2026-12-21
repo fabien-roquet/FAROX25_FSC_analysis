@@ -1,0 +1,30 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+outputs/
+dist/
+.env
+data/enatl60
+data/raw/VMP/profiles/
+data/raw/VMP/instrument/
+# Observations, model intermediates and raster reference figures accompany a
+# separate data bundle; they are not committed as code.
+data/raw/*
+!data/raw/VMP/
+data/raw/VMP/*
+data/intermediate/
+data/cartopy/
+reference/figures/
+reference/v4/data/
+!data/raw/VMP/vmp_ctd_matchup.csv
+!data/raw/VMP/converted_profile_inventory.csv
+# Provider-approved section bathymetry accompanies the code, not FAROX data.
+!data/raw/ADCP_CTD_processed/
+data/raw/ADCP_CTD_processed/*
+!data/raw/ADCP_CTD_processed/BathymetryPositions/
+data/raw/ADCP_CTD_processed/BathymetryPositions/*
+!data/raw/ADCP_CTD_processed/BathymetryPositions/Bathymetry_FSC_*.mat
+!data/raw/ADCP_CTD_processed/BathymetryPositions/README.md

@@ -1,0 +1,8 @@
+# Shared presentation only; never used for volume or transport integration.
+[bathymetry]
+colormap = "deep"
+minimum_m = 0
+maximum_m = 4000
+ticks_m = [0, 500, 1000, 2000, 3000, 4000]
+label = "Depth (m)"
+land_color = "#c9c5b8"

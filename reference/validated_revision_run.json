@@ -1,0 +1,213 @@
+{
+  "manuscript": "FAROX25_FSC_v4",
+  "analysis_revision": "2026-11-13-r19-sections",
+  "numbers": {
+    "check_count": 216,
+    "v4_check_count": 186,
+    "v4_difference_count": 4,
+    "analysis_revision": "2026-11-13-r19-sections",
+    "mismatch_count": 0,
+    "mismatches": []
+  },
+  "figures": [
+    {
+      "figure": "fig01",
+      "filename": "fig01_regional_context.png",
+      "status": "identical_pixels",
+      "reference": "reference/figures/revisions/2026-11-13-a6/fig01_regional_context.png",
+      "v4_status": "rendering_difference",
+      "reference_shape": [
+        1490,
+        2241,
+        4
+      ],
+      "generated_shape": [
+        1490,
+        2241,
+        4
+      ],
+      "different_pixel_fraction": 0.0
+    },
+    {
+      "figure": "fig02",
+      "filename": "fig02_farox25_section_locations_occupations.png",
+      "status": "identical_pixels",
+      "reference": "reference/figures/revisions/2026-11-13-a6/fig02_farox25_section_locations_occupations.png",
+      "v4_status": "rendering_difference",
+      "reference_shape": [
+        2142,
+        2793,
+        4
+      ],
+      "generated_shape": [
+        2142,
+        2793,
+        4
+      ],
+      "different_pixel_fraction": 0.0
+    },
+    {
+      "figure": "fig03",
+      "filename": "fig03_observed_velocity.png",
+      "status": "identical_pixels",
+      "reference": "reference/figures/revisions/2026-11-13-r19/fig03_observed_velocity.png",
+      "v4_status": "rendering_difference",
+      "reference_shape": [
+        3921,
+        3903,
+        4
+      ],
+      "generated_shape": [
+        3921,
+        3903,
+        4
+      ],
+      "different_pixel_fraction": 0.0
+    },
+    {
+      "figure": "fig04",
+      "filename": "fig04_mean_adt_surface_velocity.png",
+      "status": "identical_pixels",
+      "reference": "reference/figures/revisions/2026-11-13-a7-a10/fig04_mean_adt_surface_velocity.png",
+      "v4_status": "rendering_difference",
+      "reference_shape": [
+        2554,
+        2786,
+        4
+      ],
+      "generated_shape": [
+        2554,
+        2786,
+        4
+      ],
+      "different_pixel_fraction": 0.0
+    },
+    {
+      "figure": "fig05",
+      "filename": "fig05_transport_recirculation.png",
+      "status": "identical_pixels",
+      "reference": "reference/figures/fig05_transport_recirculation.png",
+      "v4_status": "identical_pixels",
+      "reference_shape": [
+        2854,
+        2794,
+        4
+      ],
+      "generated_shape": [
+        2854,
+        2794,
+        4
+      ],
+      "different_pixel_fraction": 0.0
+    },
+    {
+      "figure": "fig06",
+      "filename": "fig06_bulk_mixing.png",
+      "status": "identical_pixels",
+      "reference": "reference/figures/fig06_bulk_mixing.png",
+      "v4_status": "identical_pixels",
+      "reference_shape": [
+        2270,
+        4520,
+        4
+      ],
+      "generated_shape": [
+        2270,
+        4520,
+        4
+      ],
+      "different_pixel_fraction": 0.0
+    },
+    {
+      "figure": "fig07",
+      "filename": "fig07_ssh_proxy.png",
+      "status": "identical_pixels",
+      "reference": "reference/figures/revisions/2026-11-13-a7-a10/fig07_ssh_proxy.png",
+      "v4_status": "rendering_difference",
+      "reference_shape": [
+        4437,
+        2934,
+        4
+      ],
+      "generated_shape": [
+        4437,
+        2934,
+        4
+      ],
+      "different_pixel_fraction": 0.0
+    },
+    {
+      "figure": "fig08",
+      "filename": "fig08_observed_volume_budget.png",
+      "status": "identical_pixels",
+      "reference": "reference/figures/fig08_observed_volume_budget.png",
+      "v4_status": "identical_pixels",
+      "reference_shape": [
+        1245,
+        2322,
+        4
+      ],
+      "generated_shape": [
+        1245,
+        2322,
+        4
+      ],
+      "different_pixel_fraction": 0.0
+    },
+    {
+      "figure": "fig09",
+      "filename": "fig09_model_crosssections.png",
+      "status": "identical_pixels",
+      "reference": "reference/figures/revisions/2026-11-13-r19/fig09_model_crosssections.png",
+      "v4_status": "rendering_difference",
+      "reference_shape": [
+        3921,
+        3896,
+        4
+      ],
+      "generated_shape": [
+        3921,
+        3896,
+        4
+      ],
+      "different_pixel_fraction": 0.0
+    },
+    {
+      "figure": "fig10",
+      "filename": "fig10_model_budget.png",
+      "status": "identical_pixels",
+      "reference": "reference/figures/fig10_model_budget.png",
+      "v4_status": "identical_pixels",
+      "reference_shape": [
+        2734,
+        4084,
+        4
+      ],
+      "generated_shape": [
+        2734,
+        4084,
+        4
+      ],
+      "different_pixel_fraction": 0.0
+    },
+    {
+      "figure": "fig11",
+      "filename": "fig11_along_channel.png",
+      "status": "identical_pixels",
+      "reference": "reference/figures/revisions/2026-11-13-a7-a10/fig11_along_channel.png",
+      "v4_status": "rendering_difference",
+      "reference_shape": [
+        2893,
+        4401,
+        4
+      ],
+      "generated_shape": [
+        2893,
+        4401,
+        4
+      ],
+      "different_pixel_fraction": 0.0
+    }
+  ],
+  "ok": true
+}

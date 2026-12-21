@@ -1,0 +1,408 @@
+{
+  "id": "2026-12-14-figure-polish",
+  "baseline_manuscript": "FAROX25_FSC_v4",
+  "manuscript_modified": false,
+  "description": "Approved R19 section presentation, shared physical depth scale, cast labels, lighter palettes and gray hatched seabed; existing scientific results retained; IFSJ downstream crossing removed and arrowhead placed beside SFC; larger yellow jet-core stars in Figure 3; matching dense-layer jet-core stars in Figure 9",
+  "metadata_document": "docs/revision_metadata.md",
+  "number_expectation_overrides": {
+    "FSC_North_usable_vmp_station_count": "14",
+    "FSC_NF_usable_vmp_station_count": "10",
+    "FSC_Center_usable_vmp_station_count": "4",
+    "ALL_usable_vmp_station_count": "28"
+  },
+  "figure_reference_overrides": {
+    "fig02": "reference/figures/revisions/2026-11-13-a6/fig02_farox25_section_locations_occupations.png",
+    "fig01": "reference/figures/revisions/2026-12-14-ifsj/fig01_regional_context.png",
+    "fig03": "reference/figures/revisions/2026-12-14-fig03-stars/fig03_observed_velocity.png",
+    "fig04": "reference/figures/revisions/2026-11-13-a7-a10/fig04_mean_adt_surface_velocity.png",
+    "fig07": "reference/figures/revisions/2026-11-13-a7-a10/fig07_ssh_proxy.png",
+    "fig11": "reference/figures/revisions/2026-11-13-a7-a10/fig11_along_channel.png",
+    "fig09": "reference/figures/revisions/2026-12-14-fig09-stars/fig09_model_crosssections.png"
+  },
+  "additional_number_checks": [
+    {
+      "id": "revision_acquired_vmp_profile_count",
+      "expected": "30",
+      "source": {
+        "table": "vmp_ctd_coverage_summary.csv",
+        "column": "acquired_vmp_profile_count",
+        "where": {
+          "section_key": "ALL"
+        }
+      },
+      "format": ".0f",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_acquired_vmp_station_count",
+      "expected": "29",
+      "source": {
+        "table": "vmp_ctd_coverage_summary.csv",
+        "column": "acquired_vmp_station_count",
+        "where": {
+          "section_key": "ALL"
+        }
+      },
+      "format": ".0f",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_stage4_usable_vmp_profile_count",
+      "expected": "29",
+      "source": {
+        "table": "vmp_ctd_coverage_summary.csv",
+        "column": "stage4_usable_vmp_profile_count",
+        "where": {
+          "section_key": "ALL"
+        }
+      },
+      "format": ".0f",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_stage4_retained_bin_count",
+      "expected": "5352",
+      "source": {
+        "table": "vmp_ctd_coverage_summary.csv",
+        "column": "stage4_retained_bin_count",
+        "where": {
+          "section_key": "ALL"
+        }
+      },
+      "format": ".0f",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_stations_reaching_sigma0_27_8_interface",
+      "expected": "15",
+      "source": {
+        "table": "vmp_ctd_coverage_summary.csv",
+        "column": "stations_reaching_sigma0_27_8_interface",
+        "where": {
+          "section_key": "ALL"
+        }
+      },
+      "format": ".0f",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_figure02_vmp_stations",
+      "expected": "29",
+      "source": {
+        "table": "farox25_vmp_cast_locations_figure02.csv",
+        "operation": "row_count"
+      },
+      "format": ".0f",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_resolved_mld_stations",
+      "expected": "62",
+      "source": {
+        "table": "vmp_mixed_layer_depth_by_station.csv",
+        "operation": "row_count"
+      },
+      "format": ".0f",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_mld_reference_depth_m",
+      "expected": "10",
+      "source": {
+        "config": "vmp",
+        "keys": [
+          "mixed_layer",
+          "reference_depth_m"
+        ]
+      },
+      "format": ".0f",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_mld_density_increment_kg_m3",
+      "expected": "0.03",
+      "source": {
+        "config": "vmp",
+        "keys": [
+          "mixed_layer",
+          "density_increment_kg_m3"
+        ]
+      },
+      "format": ".2f",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_mld_maximum_bracket_m",
+      "expected": "25",
+      "source": {
+        "config": "vmp",
+        "keys": [
+          "mixed_layer",
+          "maximum_bracket_m"
+        ]
+      },
+      "format": ".0f",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_all_sampled_epsilon_equal_section_mean_w_kg",
+      "expected": "1.70491e-09",
+      "source": {
+        "table": "vmp_sampled_region_mixing.csv",
+        "column": "epsilon_equal_section_mean_w_kg",
+        "where": {
+          "region": "all_sampled"
+        }
+      },
+      "format": ".5e",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_all_sampled_epsilon_ci95_low_w_kg",
+      "expected": "1.49578e-09",
+      "source": {
+        "table": "vmp_sampled_region_mixing.csv",
+        "column": "epsilon_ci95_low_w_kg",
+        "where": {
+          "region": "all_sampled"
+        }
+      },
+      "format": ".5e",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_all_sampled_epsilon_ci95_high_w_kg",
+      "expected": "1.94792e-09",
+      "source": {
+        "table": "vmp_sampled_region_mixing.csv",
+        "column": "epsilon_ci95_high_w_kg",
+        "where": {
+          "region": "all_sampled"
+        }
+      },
+      "format": ".5e",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_all_sampled_representative_k_rho_m2_s",
+      "expected": "1.87013e-05",
+      "source": {
+        "table": "vmp_sampled_region_mixing.csv",
+        "column": "representative_k_rho_m2_s",
+        "where": {
+          "region": "all_sampled"
+        }
+      },
+      "format": ".5e",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_all_sampled_station_count",
+      "expected": "28",
+      "source": {
+        "table": "vmp_sampled_region_mixing.csv",
+        "column": "station_count",
+        "where": {
+          "region": "all_sampled"
+        }
+      },
+      "format": ".0f",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_upper_layer_epsilon_equal_section_mean_w_kg",
+      "expected": "1.76439e-09",
+      "source": {
+        "table": "vmp_sampled_region_mixing.csv",
+        "column": "epsilon_equal_section_mean_w_kg",
+        "where": {
+          "region": "upper_layer"
+        }
+      },
+      "format": ".5e",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_upper_layer_epsilon_ci95_low_w_kg",
+      "expected": "1.55204e-09",
+      "source": {
+        "table": "vmp_sampled_region_mixing.csv",
+        "column": "epsilon_ci95_low_w_kg",
+        "where": {
+          "region": "upper_layer"
+        }
+      },
+      "format": ".5e",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_upper_layer_epsilon_ci95_high_w_kg",
+      "expected": "1.99747e-09",
+      "source": {
+        "table": "vmp_sampled_region_mixing.csv",
+        "column": "epsilon_ci95_high_w_kg",
+        "where": {
+          "region": "upper_layer"
+        }
+      },
+      "format": ".5e",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_upper_layer_representative_k_rho_m2_s",
+      "expected": "1.70374e-05",
+      "source": {
+        "table": "vmp_sampled_region_mixing.csv",
+        "column": "representative_k_rho_m2_s",
+        "where": {
+          "region": "upper_layer"
+        }
+      },
+      "format": ".5e",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_upper_layer_station_count",
+      "expected": "28",
+      "source": {
+        "table": "vmp_sampled_region_mixing.csv",
+        "column": "station_count",
+        "where": {
+          "region": "upper_layer"
+        }
+      },
+      "format": ".0f",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_dense_layer_epsilon_equal_section_mean_w_kg",
+      "expected": "1.83579e-09",
+      "source": {
+        "table": "vmp_sampled_region_mixing.csv",
+        "column": "epsilon_equal_section_mean_w_kg",
+        "where": {
+          "region": "dense_layer"
+        }
+      },
+      "format": ".5e",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_dense_layer_epsilon_ci95_low_w_kg",
+      "expected": "1.13470e-09",
+      "source": {
+        "table": "vmp_sampled_region_mixing.csv",
+        "column": "epsilon_ci95_low_w_kg",
+        "where": {
+          "region": "dense_layer"
+        }
+      },
+      "format": ".5e",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_dense_layer_epsilon_ci95_high_w_kg",
+      "expected": "2.74452e-09",
+      "source": {
+        "table": "vmp_sampled_region_mixing.csv",
+        "column": "epsilon_ci95_high_w_kg",
+        "where": {
+          "region": "dense_layer"
+        }
+      },
+      "format": ".5e",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_dense_layer_representative_k_rho_m2_s",
+      "expected": "2.72896e-05",
+      "source": {
+        "table": "vmp_sampled_region_mixing.csv",
+        "column": "representative_k_rho_m2_s",
+        "where": {
+          "region": "dense_layer"
+        }
+      },
+      "format": ".5e",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_dense_layer_station_count",
+      "expected": "14",
+      "source": {
+        "table": "vmp_sampled_region_mixing.csv",
+        "column": "station_count",
+        "where": {
+          "region": "dense_layer"
+        }
+      },
+      "format": ".0f",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_near_bottom_epsilon_equal_section_mean_w_kg",
+      "expected": "3.01861e-09",
+      "source": {
+        "table": "vmp_sampled_region_mixing.csv",
+        "column": "epsilon_equal_section_mean_w_kg",
+        "where": {
+          "region": "near_bottom"
+        }
+      },
+      "format": ".5e",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_near_bottom_epsilon_ci95_low_w_kg",
+      "expected": "1.68374e-09",
+      "source": {
+        "table": "vmp_sampled_region_mixing.csv",
+        "column": "epsilon_ci95_low_w_kg",
+        "where": {
+          "region": "near_bottom"
+        }
+      },
+      "format": ".5e",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_near_bottom_epsilon_ci95_high_w_kg",
+      "expected": "4.55024e-09",
+      "source": {
+        "table": "vmp_sampled_region_mixing.csv",
+        "column": "epsilon_ci95_high_w_kg",
+        "where": {
+          "region": "near_bottom"
+        }
+      },
+      "format": ".5e",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_near_bottom_representative_k_rho_m2_s",
+      "expected": "5.59146e-05",
+      "source": {
+        "table": "vmp_sampled_region_mixing.csv",
+        "column": "representative_k_rho_m2_s",
+        "where": {
+          "region": "near_bottom"
+        }
+      },
+      "format": ".5e",
+      "location": "Revision metadata: VMP scope"
+    },
+    {
+      "id": "revision_near_bottom_station_count",
+      "expected": "15",
+      "source": {
+        "table": "vmp_sampled_region_mixing.csv",
+        "column": "station_count",
+        "where": {
+          "region": "near_bottom"
+        }
+      },
+      "format": ".0f",
+      "location": "Revision metadata: VMP scope"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "audit": "A3",
+  "review_date": "2026-11-12",
+  "analysis_modified": false,
+  "experiment_setup": {
+    "commit": "c2cdf3eade10280af43be0b73fcfbb3cb39013d8",
+    "commit_date": "2020-07-02T13:05:11Z",
+    "url": "https://github.com/ocean-next/eNATL60/blob/c2cdf3eade10280af43be0b73fcfbb3cb39013d8/02_experiment-setup.md",
+    "sha256": "88a5d81935ca85d258134e1489dfd3388a5d6162bae6e7617285b3fb5acc7ed5",
+    "daily_ocean_boundaries": "GLORYS12 v1",
+    "tidal_boundaries": "FES2014",
+    "atmospheric_forcing": "ERA-Interim"
+  },
+  "configuration": {
+    "commit": "2f3744b2d552b6bfe549cb32e4d2e7abb2f232ed",
+    "reference_namelist_url": "https://github.com/meom-configurations/eNATL60-BLBT02/blob/2f3744b2d552b6bfe549cb32e4d2e7abb2f232ed/namelists_xml/namelist_ref",
+    "configuration_namelist_url": "https://github.com/meom-configurations/eNATL60-BLBT02/blob/2f3744b2d552b6bfe549cb32e4d2e7abb2f232ed/namelists_xml/namelist_cfg",
+    "reference_namelist_sha256": "6b8be86ecdb8e27005c940acaeeed3a6a17d94f8a3a9fed4f94c3ce3c4d215ac",
+    "configuration_namelist_sha256": "4d5a402f4ba8c5d1e0fd6cf3f5bbf074a33bd560babb7adab5c1fc653bb2c2a6",
+    "assimilation_switches_disabled": {
+      "ln_trainc": true,
+      "ln_dyninc": true,
+      "ln_sshinc": true,
+      "ln_asmdin": true,
+      "ln_asmiau": true
+    },
+    "configuration_assimilation_group_override": false,
+    "ocean_boundary_frequency_hours": 24,
+    "sea_level_and_ocean_state_boundary_variables": [
+      "sossheig",
+      "votemper",
+      "vosaline",
+      "vozocrtx",
+      "vomecrty"
+    ],
+    "tidal_file_prefix": "bdytide_FES2014b",
+    "sea_ice_boundary_note": "Northern ice files are marked monthly GLORYS2V4; do not describe every forcing component as daily GLORYS12.",
+    "executed_run_log_available": false
+  },
+  "glorys12_assimilation_sources": [
+    {
+      "title": "The Copernicus Global 1/12 degree Oceanic and Sea Ice GLORYS12 Reanalysis",
+      "doi": "10.3389/feart.2021.698876",
+      "url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2021.698876/full",
+      "evidence": "The original GLORYS12 description assimilates reprocessed CMEMS along-track SLA, cites Pujol et al. 2016, and includes 2009-2010 in the assimilation period.",
+      "assimilation_cycle_days": 7
+    },
+    {
+      "title": "Global Ocean Physics Reanalysis",
+      "product_id": "GLOBAL_MULTIYEAR_PHY_001_030",
+      "doi": "10.48670/moi-00021",
+      "url": "https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_PHY_001_030/description",
+      "scope": "Current catalogue corroboration only; not an identification of the historical boundary-file vintage."
+    }
+  ],
+  "interpretation": {
+    "direct_local_enatl60_assimilation": "not enabled in the inspected configuration",
+    "shared_altimetric_information": "indirectly inherited through assimilative GLORYS12 boundaries",
+    "statistical_error_covariance_quantified": false,
+    "same_L4_ADT_file_as_boundary_input": "not the documented forcing path; exact historical boundary-file lineage unavailable",
+    "recommended_term": "complementary estimate",
+    "new_uncertainty_inflation_justified": false,
+    "additional_shared_calibration": "FAROX hydrography informs both the model-equivalent threshold and the observational SSH-interface relationship; proxy calibration does not fit the model time series."
+  },
+  "local_duacs_product": {
+    "path": "data/raw/ADT/duacs_adt_2009-07-01_2010-06-30.nc",
+    "sha256": "bebcbbda19c0c87343c5b2be58846e11203674ff2bf537bfda226665708d8097",
+    "time_start": "2009-07-01T00:00:00.000000000",
+    "time_end": "2010-06-30T00:00:00.000000000",
+    "attributes": {
+      "Conventions": "CF-1.6",
+      "Metadata_Conventions": "Unidata Dataset Discovery v1.0",
+      "cdm_data_type": "Grid",
+      "comment": "Sea Surface Height measured by Altimetry and derived variables",
+      "contact": "servicedesk.cmems@mercator-ocean.eu",
+      "creator_email": "servicedesk.cmems@mercator-ocean.eu",
+      "creator_name": "CMEMS - Sea Level Thematic Assembly Center",
+      "creator_url": "http://marine.copernicus.eu",
+      "date_created": "2024-10-23T12:55:06Z",
+      "geospatial_lat_max": 89.9375,
+      "geospatial_lat_min": -89.9375,
+      "geospatial_lat_resolution": 0.125,
+      "geospatial_lat_units": "degrees_north",
+      "geospatial_lon_max": 179.9375,
+      "geospatial_lon_min": -179.9375,
+      "geospatial_lon_resolution": 0.125,
+      "geospatial_lon_units": "degrees_east",
+      "geospatial_vertical_max": 0.0,
+      "geospatial_vertical_min": 0.0,
+      "geospatial_vertical_positive": "down",
+      "geospatial_vertical_resolution": "point",
+      "geospatial_vertical_units": "m",
+      "history": "2024-10-23 12:55:06Z: Creation",
+      "institution": "CLS, CNES",
+      "keywords": "Oceans > Ocean Topography > Sea Surface Height",
+      "keywords_vocabulary": "NetCDF COARDS Climate and Forecast Standard Names",
+      "license": "http://marine.copernicus.eu/web/27-service-commitments-and-licence.php",
+      "platform": "Cryosat-2 New Orbit, SWOT Nadir science, Sentinel-3B, Altika Drifting Phase, Sentinel-6A, Haiyang-2B, Sentinel-3A, Jason-3 Interleaved",
+      "processing_level": "L4",
+      "product_version": "vNov2024",
+      "project": "COPERNICUS MARINE ENVIRONMENT MONITORING SERVICE (CMEMS)",
+      "references": "http://marine.copernicus.eu",
+      "software_version": "8.0_MIOST_DT2024_baseline",
+      "source": "Altimetry measurements",
+      "ssalto_duacs_comment": "The reference mission used for the altimeter inter-calibration processing is Topex/Poseidon between 1993-01-01 and 2002-04-23, Jason-1 between 2002-04-24 and 2008-10-18, OSTM/Jason-2 between 2008-10-19 and 2016-06-25, Jason-3 since 2016-06-25.",
+      "standard_name_vocabulary": "NetCDF Climate and Forecast (CF) Metadata Convention Standard Name Table v37",
+      "summary": "SSALTO/DUACS Delayed-Time Level-4 sea surface height and derived variables measured by multi-satellite altimetry observations over Global Ocean.",
+      "time_coverage_duration": "P1D",
+      "time_coverage_end": "2023-12-31T12:00:00Z",
+      "time_coverage_resolution": "P1D",
+      "time_coverage_start": "2023-12-30T12:00:00Z",
+      "title": "DT merged all satellites Global Ocean Gridded SSALTO/DUACS Sea Surface Height L4 product and derived variables",
+      "copernicusmarine_version": "2.4.1"
+    },
+    "adt_attributes": {
+      "comment": "The absolute dynamic topography is the sea surface height above geoid; the adt is obtained as follows: adt=sla+mdt where mdt is the mean dynamic topography; see the product user manual for details",
+      "grid_mapping": "crs",
+      "long_name": "Absolute dynamic topography",
+      "standard_name": "sea_surface_height_above_geoid",
+      "units": "m"
+    }
+  }
+}

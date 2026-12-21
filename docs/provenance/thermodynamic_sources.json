@@ -1,0 +1,80 @@
+{
+  "audit": "A2",
+  "date": "2026-11-12",
+  "model_configuration_commit": "2f3744b2d552b6bfe549cb32e4d2e7abb2f232ed",
+  "observations": {
+    "input_level": "supplied gridded ADCP_CTD_processed products; no raw CTD/LADCP rerun",
+    "readme_path": "docs/provenance/processed_hydrography_readme.txt",
+    "readme_sha256": "53d086837051e075854f91f4a48767530d798615633f906a1f587c0f004e6e5d",
+    "SAL": "Absolute Salinity, g/kg",
+    "THETA": "Conservative Temperature, degrees C",
+    "SIGMA": "supplied potential-density anomaly; numerical comparison supports sigma0 (0 dbar)",
+    "upstream_gridding_source_available": false
+  },
+  "model": {
+    "votemper": "Conservative Temperature, degrees C",
+    "vosaline": "Absolute Salinity, g/kg; legacy NetCDF units string 1e-3",
+    "sigma0": "gsw.sigma0(SA, CT), reference sea pressure 0 dbar, kg/m3 anomaly relative to 1000",
+    "density_mean_method": "arithmetic mean of daily gsw.sigma0(daily-mean SA, daily-mean CT)",
+    "legacy_cache_density_mean_method": "mean of daily gsw.sigma0(salinity, potential_temperature)",
+    "legacy_literal_preserved_for_cache_identity": true,
+    "cropping_or_download_command_available": false,
+    "scope_of_evidence": "BLBT02 source definitions and direct native-tracer output writers, supplied archive identity, plus three-date archive/cache consistency checks; local cropped CF attributes alone do not establish semantics"
+  },
+  "sources": [
+    {
+      "url": "https://github.com/meom-configurations/eNATL60-BLBT02/blob/2f3744b2d552b6bfe549cb32e4d2e7abb2f232ed/namelists_xml/namelist_ref",
+      "sha256": "6b8be86ecdb8e27005c940acaeeed3a6a17d94f8a3a9fed4f94c3ce3c4d215ac",
+      "inspected_line_numbers": [
+        715,
+        721
+      ],
+      "finding": "The reference namelist selects nn_eos=-1 and ln_useCT=true."
+    },
+    {
+      "url": "https://github.com/meom-configurations/eNATL60-BLBT02/blob/2f3744b2d552b6bfe549cb32e4d2e7abb2f232ed/namelists_xml/namelist_cfg",
+      "sha256": "4d5a402f4ba8c5d1e0fd6cf3f5bbf074a33bd560babb7adab5c1fc653bb2c2a6",
+      "inspected_line_numbers": [
+        447,
+        449
+      ],
+      "finding": "The configuration leaves the nameos group empty, inheriting the reference values."
+    },
+    {
+      "url": "https://github.com/meom-configurations/eNATL60-BLBT02/blob/2f3744b2d552b6bfe549cb32e4d2e7abb2f232ed/CONFIG/eNATL60_LIM3/BLD/ppsrc/nemo/eosbn2.f90",
+      "sha256": "7fc0107ea8d488d090ec79ddd8e9728325f94debbd743f2968572ba964ba0413",
+      "inspected_line_numbers": [
+        275,
+        276,
+        1328,
+        1340
+      ],
+      "finding": "TEOS-10 inputs are CT and SA; initialization checks require CT/SA when the TEOS-10 switch is set."
+    },
+    {
+      "url": "https://github.com/meom-configurations/eNATL60-BLBT02/blob/2f3744b2d552b6bfe549cb32e4d2e7abb2f232ed/CONFIG/eNATL60_LIM3/BLD/ppsrc/nemo/diawri.f90",
+      "sha256": "fdc5ffaa270a831a35cd3ec92d3269ee54b53e8b22c24c9b25ee6c4564325276",
+      "inspected_line_numbers": [
+        256,
+        279,
+        692,
+        693
+      ],
+      "finding": "Both XIOS toce/soce and legacy votemper/vosaline writers receive the native tsn temperature/salinity arrays directly, without tracer conversion."
+    },
+    {
+      "url": "https://github.com/meom-configurations/eNATL60-BLBT02/blob/2f3744b2d552b6bfe549cb32e4d2e7abb2f232ed/namelists_xml/field_def_nemo-opa.xml",
+      "sha256": "2793bb336a984b5366e7bf4c893a60a595966412bd3217c569c8bd43d05ea120",
+      "inspected_line_numbers": [
+        25,
+        27
+      ],
+      "finding": "Generic legacy CF labels call toce potential temperature and soce practical salinity even though the TEOS-10 run uses CT and SA; these labels cannot determine tracer semantics."
+    }
+  ],
+  "gsw_primary_documentation": [
+    "https://www.teos-10.org/pubs/gsw/html/gsw_sigma0.html",
+    "https://www.teos-10.org/pubs/gsw/html/gsw_SA_from_SP.html",
+    "https://www.teos-10.org/pubs/gsw/html/gsw_CT_from_pt.html"
+  ]
+}

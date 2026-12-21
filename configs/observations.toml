@@ -1,0 +1,61 @@
+[analysis]
+sigma0_threshold_kg_m3 = 27.8
+velocity_uncertainty_m_s = 0.036
+mixing_efficiency = 0.2
+reference_density_kg_m3 = 1027.0
+# Settings used by the independent manuscript figures, separate from the
+# SSH regression's 8x internal interpolation.
+transport_upsample = 12
+bulk_vertical_upsample = 12
+
+[ssh_proxy_uncertainty]
+bootstrap_replicates = 5000
+bootstrap_random_seed = 2507
+cast_block_size = 3
+block_size_sensitivity = [1, 2, 3, 4, 5]
+
+[cruise]
+name = "FAROX25"
+year = 2025
+sections = ["FSC_North", "FSC_NF", "FSC_Center", "FSC_South"]
+
+[cruise.section_labels]
+FSC_North = "FSC North"
+FSC_NF = "Nolsø–Flugga"
+FSC_Center = "FSC Central"
+FSC_South = "FSC South"
+
+[cruise.section_dates]
+FSC_North = ["2025-07-04", "2025-07-05"]
+FSC_NF = ["2025-07-06", "2025-07-07"]
+FSC_Center = ["2025-07-07", "2025-07-08"]
+FSC_South = ["2025-07-08", "2025-07-09"]
+
+# Chronological cast numbers and occupation directions from the cruise plan.
+# Processed section coordinates are displayed geographically west to east.
+[cruise.section_station_plan.FSC_North]
+start = 1
+end = 18
+direction = "E2W"
+
+[cruise.section_station_plan.FSC_NF]
+start = 19
+end = 36
+direction = "W2E"
+
+[cruise.section_station_plan.FSC_Center]
+start = 37
+end = 50
+direction = "E2W"
+
+[cruise.section_station_plan.FSC_South]
+start = 51
+end = 62
+direction = "W2E"
+
+[data]
+adt = "ADT/cmems_obs-sl_glo_phy-ssh_nrt_allsat-l4-duacs-0.125deg_P1D_1764583802302.nc"
+adt_multiyear_2009_2010 = "ADT/duacs_adt_2009-07-01_2010-06-30.nc"
+gebco_local = "Bathymetry/gebco_2025_n64.4788_s58.0627_w-10.2173_e0.3955.nc"
+gebco_overview = "Bathymetry/gebco_2025_n69.866_s56.897_w-29.588_e2.716.nc"
+waypoints = "CoordinatesExport-v2.5_export_DDM.xlsx"

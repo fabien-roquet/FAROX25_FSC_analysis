@@ -1,0 +1,130 @@
+[data]
+# The multi-gigabyte ODAS-converted files are staged with the observational
+# inputs but ignored by Git. FAROX_VMP_DATA_DIR can override this local copy.
+path = "data/raw/VMP/profiles"
+metadata = "VMP/vmp_ctd_matchup.csv"
+
+[qc]
+# Exclude the launch transient and the final approach to maximum pressure from
+# kinematic summaries. These settings do not crop the later epsilon product.
+surface_exclusion_dbar = 10.0
+turnaround_exclusion_dbar = 2.0
+minimum_profile_span_dbar = 50.0
+
+# Provisional free-fall checks used to identify profiles requiring review.
+# They do not automatically exclude a complete profile from dissipation
+# processing. Stage 3 does omit individual 8 s estimates whose speed or pitch
+# support fails these checks, while retaining the raw estimate and QC flag.
+minimum_fall_speed_m_s = 0.4
+maximum_fall_speed_m_s = 1.2
+minimum_speed_in_range_fraction = 0.8
+maximum_abs_pitch_deg = 10.0
+minimum_pitch_in_range_fraction = 0.9
+minimum_finite_core_fraction = 0.99
+minimum_nondecreasing_pressure_fraction = 0.95
+pressure_reversal_tolerance_dbar = 0.05
+
+# This is a coverage label, not a quality failure.
+partial_water_column_fraction = 0.75
+
+[dissipation]
+# Match the Rockland ODAS 4.5.1 quick_look defaults used by the reference
+# processing. Durations are converted to samples using each file's rate.
+fft_length_seconds = 2.0
+estimate_length_seconds = 8.0
+estimate_overlap_seconds = 4.0
+highpass_hz = 0.4
+anti_alias_hz = 98.0
+fit_to_inertial_subrange_threshold_w_kg = 1.5e-5
+maximum_integration_wavenumber_cpm = 150.0
+goodman_coherent_noise_removal = true
+despike_threshold = 8.0
+despike_smoothing_hz = 0.5
+despike_replacement_seconds = 0.04
+probe_ratio_limit = 2.5
+# Eight-second estimates use 4 s steps, so 20 retained bins represent about
+# 84 s of supported profile data. Shorter remnants are not summarized as a
+# usable dissipation profile.
+minimum_retained_bins_per_profile = 20
+
+[dissipation.calibration]
+# Converted shear used the generic setup sensitivity below. The cruise log
+# identifies sh1=M2848 and sh2=M2849. Certificate sensitivities are linearly
+# interpolated in temperature and clamped to the certified range. Results stay
+# provisional until a 2025 or post-cruise calibration is supplied.
+converted_sensitivity_v_per_m2_s2 = 0.0700
+temperature_source = "temperature_fast"
+method = "linear_between_certificates_clamped"
+status = "provisional_2023_calibration_expired_before_2025_cruise"
+
+[dissipation.calibration.sh1]
+serial = "M2848"
+cold_temperature_deg_c = 5.0
+cold_sensitivity_v_per_m2_s2 = 0.0637
+warm_temperature_deg_c = 14.8
+warm_sensitivity_v_per_m2_s2 = 0.0698
+
+[dissipation.calibration.sh2]
+serial = "M2849"
+cold_temperature_deg_c = 5.0
+cold_sensitivity_v_per_m2_s2 = 0.0629
+warm_temperature_deg_c = 14.9
+warm_sensitivity_v_per_m2_s2 = 0.0711
+
+[ctd_matchup]
+# Hydrography fields are already gridded at 2 km × 10 m. Sample them only
+# across nearby finite grid brackets and never vertically extrapolate to a VMP
+# estimate outside the processed CTD support.
+maximum_horizontal_bracket_km = 4.1
+maximum_vertical_bracket_dbar = 25.0
+minimum_valid_ctd_levels = 3
+
+[mixing]
+# Regions deliberately overlap: they answer different physical questions.
+# The representative diffusivity is calculated from separately depth-averaged
+# epsilon and positive N2, not by averaging noisy pointwise epsilon/N2 ratios.
+pycnocline_half_width_m = 50.0
+near_bottom_height_m = 100.0
+minimum_bins_per_profile_region = 5
+
+# This threshold only describes the occurrence of visibly elevated patches. It
+# is not a detection limit; a defensible instrument-specific censoring limit is
+# not available for these provisionally calibrated profiles.
+elevated_epsilon_threshold_w_kg = 1.0e-8
+
+# Complete stations are the resampling unit. A fixed seed keeps exported
+# confidence intervals reproducible.
+bootstrap_replicates = 5000
+bootstrap_random_seed = 2507
+
+# The T-S visualization plots complete CTD curves, uses the Figure A2 viewport,
+# and overlays resolvable vertical bins only where direct VMP data are present.
+ts_plot_salinity_min_g_kg = 35.0
+ts_plot_salinity_max_g_kg = 35.14
+ts_plot_temperature_min_deg_c = -1.0
+ts_plot_temperature_max_deg_c = 3.5
+ts_plot_vertical_bin_m = 25.0
+ts_plot_minimum_samples_per_bin = 3
+ts_plot_overflow_threshold_kg_m3 = 27.8
+ts_plot_transition_width_kg_m3 = 0.1
+
+[mixed_layer]
+# Interior mixing: diagnose MLD independently of epsilon, then require the
+# complete eight-second spectral window to lie strictly below that depth.
+# de Boyer Montegut et al. (2004), DOI: 10.1029/2004JC002378.
+reference_depth_m = 10.0
+density_increment_kg_m3 = 0.03
+maximum_bracket_m = 25.0
+
+[outputs]
+detailed_profiles = [
+    "VMP003_01",
+    "VMP003_02",
+    "VMP005",
+    "VMP008",
+    "VMP033",
+    "VMP034",
+    "VMP035",
+    "VMP036",
+    "VMP039",
+]
