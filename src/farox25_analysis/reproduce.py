@@ -31,18 +31,30 @@ def validate_inputs() -> dict:
     """Check the immutable release inputs before any analysis starts."""
     manifest = json.loads(input_manifest_path().read_text())
     failures = []
+    checked_files = 0
+    checked_bytes = 0
+    optional_missing = []
     for record in manifest["files"]:
         path = released_input_path(record["path"])
         if not path.is_file():
+            if record.get("optional", False):
+                optional_missing.append(record["path"])
+                continue
             failures.append(f"missing: {record['path']}")
             continue
+        checked_files += 1
+        checked_bytes += path.stat().st_size
         with path.open("rb") as stream:
             actual = hashlib.file_digest(stream, "sha256").hexdigest()
         if actual != record["sha256"]:
             failures.append(f"checksum differs: {record['path']}")
     if failures:
         raise RuntimeError("Input validation failed:\n" + "\n".join(failures))
-    return {"input_files": len(manifest["files"]), "input_bytes": manifest["total_bytes"]}
+    return {
+        "input_files": checked_files,
+        "input_bytes": checked_bytes,
+        "optional_missing": optional_missing,
+    }
 
 
 def build(target: str) -> None:
@@ -103,6 +115,11 @@ def verify_figures() -> list[dict]:
         if not generated.is_file():
             rows.append({"figure": key, "filename": recipe.filename, "status": "missing"})
             continue
+        if not reference.is_file():
+            rows.append(
+                {"figure": key, "filename": recipe.filename, "status": "reference_unavailable"}
+            )
+            continue
         with Image.open(reference) as image:
             expected = np.asarray(image.convert("RGBA"))
         with Image.open(generated) as image:
@@ -135,8 +152,9 @@ def verify() -> dict:
         "study": "FAROX25 Faroe-Shetland Channel",
         "numbers": audit,
         "figures": figures,
+        "image_verification_complete": all(row["status"] == "identical_pixels" for row in figures),
         "ok": audit["mismatch_count"] == 0
-        and all(row["status"] == "identical_pixels" for row in figures),
+        and all(row["status"] in {"identical_pixels", "reference_unavailable"} for row in figures),
     }
     output = artifact_dir() / "verification.json"
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -170,7 +188,7 @@ def write_provenance(started: float) -> None:
 
 
 def release_archive(destination: Path | None = None) -> Path:
-    """Archive the software and Git-distributed bottom metadata only."""
+    """Archive software, bundled input ZIPs and supplied bottom metadata."""
     root = project_root()
     destination = destination or root / "dist/FAROX25_FSC_analysis_v1.0.zip"
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -189,7 +207,15 @@ def release_archive(destination: Path | None = None) -> Path:
             if (
                 relative.parts[0] == "data"
                 and "BathymetryPositions" not in relative.parts
-                and relative.as_posix() not in {"data/README.md", "data/LICENSE.md"}
+                and relative.as_posix()
+                not in {
+                    "data/README.md",
+                    "data/LICENSE.md",
+                    "data/FAROX25_eNATL60_reproduction_v1.0.zip",
+                    "data/FAROX25_DUACS_reproduction_v1.0.zip",
+                    "data/FAROX25_GEBCO_reproduction_v1.0.zip",
+                    "data/FAROX25_coastline_reproduction_v1.0.zip",
+                }
             ):
                 continue
             if relative.parts[:2] == ("reference", "figures"):

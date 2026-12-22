@@ -21,9 +21,30 @@ model subset. They support the documented figures, not arbitrary new transects,
 thresholds or reprocessing of native hourly tides. New scientific selections
 may require the original daily archive and explicit heavy processing.
 
-Model configuration/source provenance: eNATL60 FAROE BLBT02; see
-https://github.com/meom-configurations/eNATL60-BLBT02 . Data attribution and
-applicable model-subset redistribution terms must accompany the eventual
-model-data record. The original observation CC BY license and code MIT license
-do not automatically relicense model inputs. This derived-data ZIP is prepared
-locally for review, separately from the FAROX observation-only deposit.
+## Distribution and upstream reference
+
+The two derived files are included in Git inside
+[`data/FAROX25_eNATL60_reproduction_v1.0.zip`](../data/FAROX25_eNATL60_reproduction_v1.0.zip).
+Extract its `data/*` entries into the repository root following
+[the installation instructions](../README.md#obtain-inputs). They are separate
+from the FAROX-only observational deposit; no full annual model download is
+needed to reproduce the figures and statistics.
+
+Cite the simulation description and assessment as:
+
+Brodeau, L., Le Sommer, J., & Albert, A. (2020). *ocean-next/eNATL60: Material
+describing the set-up and the assessment of NEMO-eNATL60 simulations* (v1)
+[Software]. Zenodo. [https://doi.org/10.5281/zenodo.4032732](https://doi.org/10.5281/zenodo.4032732).
+
+The associated [ocean-next/eNATL60 repository](https://github.com/ocean-next/eNATL60)
+describes the simulations. The run-specific configuration is eNATL60 FAROE
+BLBT02; see [eNATL60-BLBT02](https://github.com/meom-configurations/eNATL60-BLBT02).
+The DOI archives the upstream description/assessment material, not the native
+simulation output or this project's derived NumPy files.
+
+The upstream description/assessment archive is licensed CC BY 4.0. That
+license statement does not by itself establish the redistribution terms of
+native simulation outputs. Model data retain their applicable source terms;
+the original-observation CC BY license and analysis-code MIT license do not
+automatically relicense model inputs. Preserve source attribution and provenance
+when redistributing the bundled derived products.

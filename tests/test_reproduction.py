@@ -7,7 +7,7 @@ import pytest
 
 from farox25_analysis.paths import table_path
 from farox25_analysis.report import evaluate, write_number_audit
-from farox25_analysis.reproduce import validate_inputs
+from farox25_analysis.reproduce import validate_inputs, verify_figures
 
 
 def test_released_inputs_are_intact() -> None:
@@ -27,6 +27,44 @@ def test_missing_or_modified_input_is_rejected(tmp_path, monkeypatch) -> None:
     (tmp_path / "measurement.csv").write_text("changed")
     with pytest.raises(RuntimeError, match="checksum differs"):
         validate_inputs()
+
+
+def test_optional_reference_can_be_absent_but_must_match_if_present(tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv("FAROX_PROJECT_ROOT", str(tmp_path))
+    reference = tmp_path / "reference"
+    reference.mkdir()
+    image = reference / "figures/example.png"
+    (reference / "inputs.json").write_text(
+        json.dumps(
+            {
+                "files": [
+                    {"path": "reference/figures/example.png", "sha256": "invalid", "optional": True}
+                ]
+            }
+        )
+    )
+    report = validate_inputs()
+    assert report["input_files"] == 0
+    assert report["optional_missing"] == ["reference/figures/example.png"]
+    image.parent.mkdir()
+    image.write_bytes(b"incorrect reference")
+    with pytest.raises(RuntimeError, match="checksum differs"):
+        validate_inputs()
+
+
+def test_missing_reference_is_distinguished_from_missing_output(tmp_path, monkeypatch) -> None:
+    from farox25_analysis.manuscript.registry import FIGURE_TARGETS
+    from farox25_analysis.paths import artifact_dir
+
+    monkeypatch.setenv("FAROX_PROJECT_ROOT", str(tmp_path))
+    monkeypatch.delenv("FAROX_OUTPUT_DIR", raising=False)
+    figures = artifact_dir() / "figures"
+    figures.mkdir(parents=True, exist_ok=True)
+    first = next(iter(FIGURE_TARGETS.values()))
+    (figures / first.filename).write_bytes(b"not opened without a reference")
+    rows = verify_figures()
+    assert rows[0]["status"] == "reference_unavailable"
+    assert all(row["status"] == "missing" for row in rows[1:])
 
 
 def test_numeric_audit_uses_regenerated_values_and_declared_rounding(tmp_path, monkeypatch) -> None:

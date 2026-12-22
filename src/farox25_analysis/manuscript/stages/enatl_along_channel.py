@@ -114,7 +114,6 @@ ax_volume.tick_params(labelsize=10.5)
 for label, axis in zip(('a', 'b', 'c', 'd'), axes.ravel()):
     axis.text(-0.06, 1.035, label, transform=axis.transAxes, ha='center', va='center', fontsize=16, fontweight='bold', clip_on=False)
     axis.grid(alpha=0.25)
-fig.suptitle(f'eNATL60 $\\sigma_0 \\geq {SIGMA_THRESH:.3f}$ kg m$^{{-3}}$ and FAROX25 $\\sigma_0 \\geq {OBSERVED_SIGMA_THRESH:.1f}$ kg m$^{{-3}}$', fontsize=15)
-fig.tight_layout(rect=(0, 0, 1, 0.955))
+fig.tight_layout()
 save_all_figures('enatl60_along_channel_diagnostics')
 plt.show()

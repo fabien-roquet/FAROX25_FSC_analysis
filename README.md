@@ -18,21 +18,43 @@ uv sync --frozen
 
 ## Obtain inputs
 
-Observational data DOI: **10.5281/zenodo.25491148**. Download and extract into
-this repository root:
+The repository includes these compressed reproduction inputs in `data/`:
 
-- `FAROX25_CTD_LADCP_v1.0.zip`: processed section products (the code uses the four FSC sections).
-- `FAROX25_VMP_processed_v1.0.zip`: dissipation bins and station associations.
-- `FAROX25_eNATL60_reproduction_v1.0.zip`: exact-section and control-volume derived model data.
-- `FAROX25_external_reproduction_v1.0.zip`: frozen GEBCO/DUACS/Natural Earth inputs and figure validation assets.
+- `FAROX25_eNATL60_reproduction_v1.0.zip`: compact exact-section and control-volume derived model data.
+- `FAROX25_DUACS_reproduction_v1.0.zip`: cruise-period and model-year ADT subsets.
+- `FAROX25_GEBCO_reproduction_v1.0.zip`: survey and regional bathymetry subsets.
+- `FAROX25_coastline_reproduction_v1.0.zip`: Natural Earth coastline and land shapefiles.
 
-The last two archives are separate from the FAROX-only observational deposit;
-see [data sources and installation](data/README.md). Their public archive URLs
-must be provided when released. They contain processed/frozen data, not the
-full native annual model simulation. The supplied multibeam section-bottom
-profiles are included in Git under provider permission and do not belong in
-the FAROX-only observation deposit. Do not mix files from unmatched releases:
-`reference/inputs.json` specifies exact relative paths, sizes and SHA-256.
+From the repository root, extract only their data/reference directories:
+
+```bash
+unzip -o data/FAROX25_eNATL60_reproduction_v1.0.zip 'data/*' -d .
+unzip -o data/FAROX25_DUACS_reproduction_v1.0.zip 'data/*' -d .
+unzip -o data/FAROX25_GEBCO_reproduction_v1.0.zip 'data/*' -d .
+unzip -o data/FAROX25_coastline_reproduction_v1.0.zip 'data/*' -d .
+```
+
+Selective extraction preserves this README: each ZIP also has its own root-level
+README and manifest. Extracted copies are ignored by Git; the ZIPs are tracked.
+No separate model/external-data download or annual model processing is required.
+
+Download the two processed-observation archives from the
+[FAROX25 data record](https://doi.org/10.5281/zenodo.25491148), save them outside
+this repository, then extract their `data/` directories here:
+
+```bash
+unzip -o /path/to/downloads/FAROX25_CTD_LADCP_v1.0.zip 'data/*' -d .
+unzip -o /path/to/downloads/FAROX25_VMP_processed_v1.0.zip 'data/*' -d .
+```
+
+The first archive supplies processed sections (the analysis uses four FSC
+sections); the second supplies dissipation bins and station associations.
+Original raw recordings are optional and are not needed for normal reproduction.
+The supplied multibeam section-bottom profiles are included directly in Git
+under provider permission. Model, external and multibeam inputs are separate
+from the FAROX-only observational deposit. See [data installation and provenance](data/README.md).
+`reference/inputs.json` specifies exact relative paths, sizes and SHA-256;
+run `preflight` after extraction to check release consistency.
 
 ## Reproduce
 
@@ -42,7 +64,7 @@ uv run farox-fsc all
 ```
 
 `preflight` verifies all required inputs. `all` generates Figures 1–11 and
-numerical exports, then compares them to the frozen results. It never invokes
+numerical exports, then compares the numbers to the frozen results. It never invokes
 annual model processing or reprocesses original instrument recordings.
 
 ```bash
@@ -56,9 +78,12 @@ Final images are in `outputs/figures/`; tables/statistics are in
 `outputs/tables/`. The observed budget is the submitted table; the model
 comparison is a supporting data table. `outputs/checks/numbers.csv` reports
 216 numerical comparisons, `outputs/verification.json` reports numerical and
-image checks, and `outputs/run_provenance.json` records the execution environment
+optional image checks, and `outputs/run_provenance.json` records the execution environment
 and code/configuration hashes. Exact pixels can depend on fonts/platform;
-numerical and rendering comparisons are reported separately. Intermediate
+numerical and rendering comparisons are reported separately. Reference PNGs are
+not distributed in the data archives. If matching images are supplied in
+`reference/figures/`, they are checked; otherwise the report explicitly marks
+image comparisons as unavailable. Numerical checks remain required. Intermediate
 calculation files are under `outputs/.work/`. Use `--diagnostics` to retain
 additional scientific diagnostics.
 
@@ -71,6 +96,19 @@ converted-profile data available as separate downloads. Raw CTD conversion,
 LADCP inversion and ODAS conversion are upstream operations and are not
 performed by the normal analysis command. See [model data](docs/model_data.md)
 for the contents and limits of the compact model archive.
+
+## eNATL60 reference
+
+For the simulation description and assessment, cite:
+
+Brodeau, L., Le Sommer, J., & Albert, A. (2020). *ocean-next/eNATL60: Material
+describing the set-up and the assessment of NEMO-eNATL60 simulations* (v1)
+[Software]. Zenodo. [https://doi.org/10.5281/zenodo.4032732](https://doi.org/10.5281/zenodo.4032732).
+
+See the [eNATL60 description repository](https://github.com/ocean-next/eNATL60)
+and [model-data documentation](docs/model_data.md). This DOI identifies the
+upstream description/assessment archive; the compact derived inputs used here
+are distributed in this repository's `data/` ZIP, not at that DOI.
 
 ## Licenses
 

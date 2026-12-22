@@ -143,57 +143,68 @@
     {
       "path": "reference/figures/fig01_regional_context.png",
       "bytes": 1315124,
-      "sha256": "8b41b02797550ceb44e14b2e450809f3cba191f811d3e2393cf90435c5d9c452"
+      "sha256": "8b41b02797550ceb44e14b2e450809f3cba191f811d3e2393cf90435c5d9c452",
+      "optional": true
     },
     {
       "path": "reference/figures/fig02_farox25_section_locations_occupations.png",
       "bytes": 1208878,
-      "sha256": "f1544c4d43bfdaa2b1f3c9effac19bade41d640dc16cd3a4899e4ab9f7fb5c1b"
+      "sha256": "f1544c4d43bfdaa2b1f3c9effac19bade41d640dc16cd3a4899e4ab9f7fb5c1b",
+      "optional": true
     },
     {
       "path": "reference/figures/fig03_observed_velocity.png",
       "bytes": 1485838,
-      "sha256": "b94d3fd72d222dbc71b7e9df90c68e11c7fbd7eedf4abb96a86d0716da3de642"
+      "sha256": "b94d3fd72d222dbc71b7e9df90c68e11c7fbd7eedf4abb96a86d0716da3de642",
+      "optional": true
     },
     {
       "path": "reference/figures/fig04_mean_adt_surface_velocity.png",
       "bytes": 1082774,
-      "sha256": "cfcae71f9f39181506441cbf16eecde803b7f291248dfa14cbfa669f34e653cc"
+      "sha256": "cfcae71f9f39181506441cbf16eecde803b7f291248dfa14cbfa669f34e653cc",
+      "optional": true
     },
     {
       "path": "reference/figures/fig05_transport_recirculation.png",
       "bytes": 189421,
-      "sha256": "5d344d690d150752612ae4a463e9a705c323107b72ed5f613be8ff6cdfa96f3b"
+      "sha256": "5d344d690d150752612ae4a463e9a705c323107b72ed5f613be8ff6cdfa96f3b",
+      "optional": true
     },
     {
       "path": "reference/figures/fig06_bulk_mixing.png",
       "bytes": 1157653,
-      "sha256": "026367fd8d4849df0dc9967362df90b92cf5aca1c4b6c6cfa95a4796377d0217"
+      "sha256": "026367fd8d4849df0dc9967362df90b92cf5aca1c4b6c6cfa95a4796377d0217",
+      "optional": true
     },
     {
       "path": "reference/figures/fig07_ssh_proxy.png",
       "bytes": 970581,
-      "sha256": "7b3ad38eaacc368fc0afae531d8d26b7701a74018559f6d7da4668a604748bed"
+      "sha256": "7b3ad38eaacc368fc0afae531d8d26b7701a74018559f6d7da4668a604748bed",
+      "optional": true
     },
     {
       "path": "reference/figures/fig08_observed_volume_budget.png",
       "bytes": 111336,
-      "sha256": "d593ae4a6feefc05c7722b516817339a90299e5294864a8adfaa2c3127787eaf"
+      "sha256": "d593ae4a6feefc05c7722b516817339a90299e5294864a8adfaa2c3127787eaf",
+      "optional": true
     },
     {
       "path": "reference/figures/fig09_model_crosssections.png",
       "bytes": 1297756,
-      "sha256": "dc28baa5f27948cb1988ef459a3fb6610295b52048d380fca5dbd4bda5100eee"
+      "sha256": "dc28baa5f27948cb1988ef459a3fb6610295b52048d380fca5dbd4bda5100eee",
+      "optional": true
     },
     {
       "path": "reference/figures/fig10_model_budget.png",
       "bytes": 1448651,
-      "sha256": "8e0fe08988db4494e02880e4741a18514819a08a5521a4358804d706593be28f"
+      "sha256": "8e0fe08988db4494e02880e4741a18514819a08a5521a4358804d706593be28f",
+      "optional": true
     },
     {
       "path": "reference/figures/fig11_along_channel.png",
-      "bytes": 790801,
-      "sha256": "e2fa0c0905f6257d8f96aa354649142f3f5a4e24e1bf3d3b99330698ee460171"
+      "bytes": 776265,
+      "sha256": "04d4f663c8dae3279cbb41b39e0a544ce8c449295a57484d9d15b5a563256891",
+      "optional": true
     },
     {
       "path": "data/raw/ADCP_CTD_processed/BathymetryPositions/station_bottom_support.csv",
@@ -201,5 +212,5 @@
       "sha256": "2f140c389c4d677c99d1bce59e62770ecc34f96570a57b5c059a2f5b9e0b9a69"
     }
   ],
-  "total_bytes": 107637583
+  "total_bytes": 107623047
 }

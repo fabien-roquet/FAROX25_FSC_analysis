@@ -7,3 +7,19 @@ version: 0.1.0
 date-released: 2026-10-28
 authors:
   - name: "FAROX25 project team"
+references:
+  - type: software
+    title: "ocean-next/eNATL60: Material describing the set-up and the assessment of NEMO-eNATL60 simulations"
+    authors:
+      - family-names: Brodeau
+        given-names: Laurent
+      - family-names: Le Sommer
+        given-names: Julien
+      - family-names: Albert
+        given-names: Aurélie
+    year: 2020
+    version: v1
+    doi: 10.5281/zenodo.4032732
+    url: https://github.com/ocean-next/eNATL60
+    publisher:
+      name: Zenodo

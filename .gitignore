@@ -10,8 +10,8 @@ dist/
 data/enatl60
 data/raw/VMP/profiles/
 data/raw/VMP/instrument/
-# Observations, model intermediates and raster reference figures accompany a
-# separate data bundle; they are not committed as code.
+# Processed observations are downloaded separately. Model/external ZIPs in
+# data/ are tracked; extracted model inputs and reference images are ignored.
 data/raw/*
 !data/raw/VMP/
 data/raw/VMP/*

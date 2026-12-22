@@ -11,8 +11,8 @@ The legal terms are available at:
 https://creativecommons.org/licenses/by/4.0/legalcode
 
 Attribute the data creators using the citation of the published data record,
-include the license link, and indicate modifications. The data-record DOI and
-approved creator metadata will be added when the archive is released.
+include the license link, and indicate modifications. Data record:
+https://doi.org/10.5281/zenodo.25491148 . Use the creator metadata supplied there.
 Copyright and database rights remain with the respective rights holders.
 
 ## Separate third-party inputs
@@ -32,3 +32,8 @@ They are not covered by this CC BY 4.0 grant or the code's MIT license; the
 permission to include them does not specify a broader open-data license.
 
 The analysis software is licensed separately under MIT; see `../LICENSE`.
+
+The repository includes compressed eNATL60 and external reproduction inputs
+under `data/`; their inclusion does not extend this original-observation grant.
+For eNATL60 attribution and the distinction between simulation documentation
+and derived model data, see [model-data provenance](../docs/model_data.md).
