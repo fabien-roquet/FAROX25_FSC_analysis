@@ -18,7 +18,7 @@ from farox25_analysis.enatl_sections import (
 from farox25_analysis.workflow import ENATL_ALLOW_COMPUTE_ENV
 
 
-def test_phase4_processor_requires_explicit_heavy_opt_in(monkeypatch) -> None:
+def test_model_comparison_processor_requires_explicit_heavy_opt_in(monkeypatch) -> None:
     monkeypatch.delenv(ENATL_ALLOW_COMPUTE_ENV, raising=False)
     with pytest.raises(RuntimeError, match="Heavy eNATL60 processing is disabled"):
         process_cache()
@@ -73,9 +73,11 @@ def test_exact_section_cache_identity_includes_calibrated_threshold() -> None:
     base_path = exact_sections_cache_path(config, [geometry])
     base_diagnostics = diagnostic_cache_paths(config)
     assert base_diagnostics["control_volume"].name.startswith(
-        "enatl60_control_volume_budget_v4_teos10_"
+        "enatl60_control_volume_budget_schema4_teos10_"
     )
-    assert base_diagnostics["along_channel"].name.startswith("enatl60_along_channel_v4_teos10_")
+    assert base_diagnostics["along_channel"].name.startswith(
+        "enatl60_along_channel_schema4_teos10_"
+    )
 
     changed = deepcopy(config)
     changed["analysis"]["model_equivalent_sigma0_threshold_kg_m3"] = 27.68

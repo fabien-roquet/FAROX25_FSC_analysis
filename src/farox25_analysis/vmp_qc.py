@@ -24,7 +24,7 @@ from .vmp import (
 
 @dataclass(frozen=True)
 class VMPQCThresholds:
-    """Configuration controlling Stage 2 profile review flags."""
+    """Configuration controlling kinematic QC profile review flags."""
 
     surface_exclusion_dbar: float
     turnaround_exclusion_dbar: float
@@ -264,7 +264,7 @@ def summarize_profiles(
     directory: Path,
     thresholds: VMPQCThresholds | None = None,
 ) -> tuple[pd.DataFrame, dict[str, tuple[VMPProfile, DowncastSelection]]]:
-    """Build the Stage 2 QC table and retain loaded profiles for diagnostics."""
+    """Build the kinematic QC QC table and retain loaded profiles for diagnostics."""
     configured = load_qc_thresholds() if thresholds is None else thresholds
     records: list[dict[str, Any]] = []
     loaded: dict[str, tuple[VMPProfile, DowncastSelection]] = {}
@@ -319,7 +319,7 @@ def plot_qc_overview(table: pd.DataFrame, thresholds: VMPQCThresholds) -> Figure
     )
     coverage.invert_yaxis()
     coverage.set_ylabel("Pressure / depth (dbar or m)")
-    coverage.set_title("VMP sampling coverage and Stage 2 kinematic QC")
+    coverage.set_title("VMP sampling coverage and kinematic QC kinematic QC")
     depth_legend = coverage.legend(loc="upper left", ncol=3, fontsize=8)
     coverage.add_artist(depth_legend)
     status_handles = [
@@ -327,7 +327,9 @@ def plot_qc_overview(table: pd.DataFrame, thresholds: VMPQCThresholds) -> Figure
         Line2D([], [], marker="o", linestyle="none", color="#df8f44", label="Review"),
         Line2D([], [], marker="o", linestyle="none", color="#b8b8b8", label="Missing MAT"),
     ]
-    coverage.legend(handles=status_handles, title="Stage 2 status", loc="upper right", fontsize=8)
+    coverage.legend(
+        handles=status_handles, title="kinematic QC status", loc="upper right", fontsize=8
+    )
 
     valid_speed = acquired["fall_speed_median_m_s"].notna()
     xs = x[valid_speed]
@@ -446,7 +448,7 @@ def plot_profile_diagnostic(
         )
         if value and value != "nan"
     )
-    subtitle = flags.replace(";", ", ") if flags else "no Stage 2 review flags"
+    subtitle = flags.replace(";", ", ") if flags else "no kinematic QC review flags"
     figure.suptitle(f"{profile_id}: {record['qc_status']} — {subtitle}", fontsize=11)
     figure.tight_layout()
     return figure

@@ -886,7 +886,8 @@ def plot_profile_inspection(
     colorbar.set_label("CTD station number")
     figure.suptitle(
         "FAROX25 direct VMP profiles and matched hydrography\n"
-        "Dashed profiles carry a Stage 3 review flag; pointwise diffusivity is diagnostic",
+        "Dashed profiles carry a spectral processing review flag; "
+        "pointwise diffusivity is diagnostic",
         fontsize=13,
     )
     figure.subplots_adjust(left=0.08, right=0.88, bottom=0.07, top=0.91, wspace=0.2, hspace=0.15)

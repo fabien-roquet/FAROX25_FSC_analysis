@@ -1,4 +1,4 @@
-"""Load the Phase 4 exact-section cache without triggering model processing."""
+"""Load the Model comparison exact-section cache without triggering model processing."""
 
 from farox25_analysis.enatl_sections import load_cache
 

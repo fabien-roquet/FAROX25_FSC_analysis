@@ -58,4 +58,3 @@ adt = "ADT/cmems_obs-sl_glo_phy-ssh_nrt_allsat-l4-duacs-0.125deg_P1D_17645838023
 adt_multiyear_2009_2010 = "ADT/duacs_adt_2009-07-01_2010-06-30.nc"
 gebco_local = "Bathymetry/gebco_2025_n64.4788_s58.0627_w-10.2173_e0.3955.nc"
 gebco_overview = "Bathymetry/gebco_2025_n69.866_s56.897_w-29.588_e2.716.nc"
-waypoints = "CoordinatesExport-v2.5_export_DDM.xlsx"

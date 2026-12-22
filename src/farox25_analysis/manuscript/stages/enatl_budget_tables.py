@@ -110,7 +110,7 @@ print(
     f"  TRANSPORT SUMMARY  ({START_DATE.isoformat()} → {END_DATE.isoformat()}; "
     f"calibrated sigma0 >= {SIGMA_THRESH:.3f} kg m-3)"
 )
-print(f"  Sign convention: positive = INTO polygon (Phase-1 grid-signed)")
+print(f"  Sign convention: positive = INTO polygon (native C-grid signed)")
 print(f"  Units: Sv (1 Sv = 1e6 m^3/s)")
 print("=" * 78)
 print(df.to_string(formatters=fmt))

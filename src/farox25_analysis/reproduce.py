@@ -1,4 +1,4 @@
-"""Build and audit the eleven figures and numerical results in manuscript v4."""
+"""Build and audit the eleven figures and numerical results in the study."""
 
 from __future__ import annotations
 
@@ -17,17 +17,14 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from .paths import (
     artifact_dir,
-    baseline_v4_enabled,
     diagnostics_enabled,
     project_root,
     released_input_path,
 )
-from .revision import analysis_revision
 
 
 def input_manifest_path() -> Path:
-    name = "reference/v4/inputs.json" if baseline_v4_enabled() else "reference/inputs.json"
-    return project_root() / name
+    return project_root() / "reference/inputs.json"
 
 
 def validate_inputs() -> dict:
@@ -99,9 +96,6 @@ def verify_figures() -> list[dict]:
 
     from .manuscript.registry import FIGURE_TARGETS
 
-    overrides = analysis_revision().get("figure_reference_overrides", {})
-    if set(overrides) - set(FIGURE_TARGETS):
-        raise ValueError("Unknown figure in analysis revision")
     rows = []
     for key, recipe in FIGURE_TARGETS.items():
         reference = project_root() / "reference/figures" / recipe.filename
@@ -110,13 +104,7 @@ def verify_figures() -> list[dict]:
             rows.append({"figure": key, "filename": recipe.filename, "status": "missing"})
             continue
         with Image.open(reference) as image:
-            v4_pixels = np.asarray(image.convert("RGBA"))
-        if key in overrides:
-            reference = project_root() / overrides[key]
-            with Image.open(reference) as image:
-                expected = np.asarray(image.convert("RGBA"))
-        else:
-            expected = v4_pixels
+            expected = np.asarray(image.convert("RGBA"))
         with Image.open(generated) as image:
             actual = np.asarray(image.convert("RGBA"))
         same_shape = expected.shape == actual.shape
@@ -127,10 +115,6 @@ def verify_figures() -> list[dict]:
                 "filename": recipe.filename,
                 "status": "identical_pixels" if equal else "rendering_difference",
                 "reference": str(reference.relative_to(project_root())),
-                "v4_status": (
-                    "identical_pixels" if np.array_equal(v4_pixels, actual)
-                    else "rendering_difference"
-                ),
                 "reference_shape": list(expected.shape),
                 "generated_shape": list(actual.shape),
                 "different_pixel_fraction": (
@@ -148,8 +132,7 @@ def verify() -> dict:
     audit = write_number_audit()
     figures = verify_figures()
     report = {
-        "manuscript": "FAROX25_FSC_v4",
-        "analysis_revision": analysis_revision().get("id"),
+        "study": "FAROX25 Faroe-Shetland Channel",
         "numbers": audit,
         "figures": figures,
         "ok": audit["mismatch_count"] == 0
@@ -160,7 +143,6 @@ def verify() -> dict:
     output.write_text(json.dumps(report, indent=2) + "\n")
     print(f"Audit: {output}")
     print(f"Numbers: {audit['check_count']} checked, {audit['mismatch_count']} differ.")
-    print(f"Changes relative to v4: {audit['v4_difference_count']} numerical values.")
     for row in figures:
         print(f"{row['figure']}: {row['status']}")
     return report
@@ -169,9 +151,7 @@ def verify() -> dict:
 def write_provenance(started: float) -> None:
     dependencies = ("numpy", "scipy", "pandas", "matplotlib", "xarray", "gsw", "cartopy")
     provenance = {
-        "manuscript": json.loads((project_root() / "reference/manuscript.json").read_text()),
-        "analysis_revision": analysis_revision(),
-        "baseline_v4": baseline_v4_enabled(),
+        "study": "FAROX25 Faroe-Shetland Channel",
         "python": platform.python_version(),
         "platform": platform.platform(),
         "packages": {name: importlib.metadata.version(name) for name in dependencies},
@@ -180,9 +160,7 @@ def write_provenance(started: float) -> None:
             path.name: hashlib.sha256(path.read_bytes()).hexdigest()
             for path in sorted((project_root() / "configs").glob("*.toml"))
         },
-        "input_manifest_sha256": hashlib.sha256(
-            input_manifest_path().read_bytes()
-        ).hexdigest(),
+        "input_manifest_sha256": hashlib.sha256(input_manifest_path().read_bytes()).hexdigest(),
         "source_sha256": {
             str(path.relative_to(project_root())): hashlib.sha256(path.read_bytes()).hexdigest()
             for path in sorted((project_root() / "src").rglob("*.py"))
@@ -192,15 +170,11 @@ def write_provenance(started: float) -> None:
 
 
 def release_archive(destination: Path | None = None) -> Path:
-    """Package code, verified inputs and references without environments or outputs."""
+    """Archive the software and Git-distributed bottom metadata only."""
     root = project_root()
-    destination = destination or root / "dist/FAROX25_FSC_analysis.zip"
+    destination = destination or root / "dist/FAROX25_FSC_analysis_v1.0.zip"
     destination.parent.mkdir(parents=True, exist_ok=True)
     excluded = {".git", ".venv", "__pycache__", ".pytest_cache", ".ruff_cache", "outputs", "dist"}
-    released_inputs = {
-        record["path"]
-        for record in json.loads((root / "reference/inputs.json").read_text())["files"]
-    }
     with ZipFile(destination, "w", ZIP_DEFLATED) as archive:
         for path in sorted(root.rglob("*")):
             relative = path.relative_to(root)
@@ -208,15 +182,19 @@ def release_archive(destination: Path | None = None) -> Path:
                 any(part in excluded for part in relative.parts)
                 or path.is_symlink()
                 or not path.is_file()
-                or path.name == ".DS_Store"
-                or path.name.startswith(".env")
             ):
                 continue
-            if relative.parts[0] == "data" and (
-                relative.as_posix() not in released_inputs and path.suffix != ".md"
+            if path.name.startswith(".env") or path.name == ".DS_Store":
+                continue
+            if (
+                relative.parts[0] == "data"
+                and "BathymetryPositions" not in relative.parts
+                and relative.as_posix() not in {"data/README.md", "data/LICENSE.md"}
             ):
                 continue
-            archive.write(path, Path(root.name) / relative)
+            if relative.parts[:2] == ("reference", "figures"):
+                continue
+            archive.write(path, relative)
     print(destination)
     return destination
 
@@ -233,20 +211,11 @@ def main() -> None:
     )
     parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument(
-        "--baseline-v4", action="store_true",
-        help="Rebuild the preserved original v4 inputs/methods in a separate output folder.",
-    )
-    parser.add_argument(
         "--diagnostics",
         action="store_true",
         help="Also export supporting figures and calculation tables under outputs/diagnostics.",
     )
     args = parser.parse_args()
-    if args.baseline_v4:
-        if args.target == "release":
-            parser.error("release packages the current revision and its preserved v4 inputs")
-        os.environ["FAROX_BASELINE_V4"] = "1"
-        os.environ.setdefault("FAROX_OUTPUT_DIR", "outputs/baseline_v4")
     os.environ["FAROX_DIAGNOSTICS"] = "1" if args.diagnostics else "0"
     started = time.monotonic()
     if args.target == "release":

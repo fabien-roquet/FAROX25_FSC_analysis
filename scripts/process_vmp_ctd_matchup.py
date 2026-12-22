@@ -1,4 +1,4 @@
-"""Run Stage 4: attach QC-retained VMP dissipation to matched CTD hydrography."""
+"""Run CTD association: attach QC-retained VMP dissipation to matched CTD hydrography."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from farox25_analysis.mixed_layer import mixed_layer_inventory, screen_vmp_below_mixed_layer
-from farox25_analysis.paths import baseline_v4_enabled, released_input_path
+from farox25_analysis.paths import released_input_path
 from farox25_analysis.plotting import save_figure
 from farox25_analysis.tables import save_table
 from farox25_analysis.vmp import load_vmp_metadata
@@ -40,29 +40,26 @@ def main() -> None:
         "--bins",
         type=Path,
         default=released_input_path("data/intermediate/VMP/vmp_dissipation_bins.csv"),
-        help="override the Stage 3 bin table",
+        help="override the spectral processing bin table",
     )
     parser.add_argument(
         "--profile-summary",
         type=Path,
         default=released_input_path("data/intermediate/VMP/vmp_dissipation_profile_summary.csv"),
-        help="override the Stage 3 profile summary",
+        help="override the spectral processing profile summary",
     )
     args = parser.parse_args()
-
-    bins = _existing_table(args.bins, "Stage 3 dissipation bins")
-    stage3_summary = _existing_table(args.profile_summary, "Stage 3 profile summary")
+    bins = _existing_table(args.bins, "spectral processing dissipation bins")
+    stage3_summary = _existing_table(args.profile_summary, "spectral processing profile summary")
     metadata = load_vmp_metadata()
     ctd_profiles, ctd_inventory = load_ctd_station_profiles()
     matched = attach_vmp_to_ctd(bins, stage3_summary, metadata, ctd_profiles)
-    if not baseline_v4_enabled():
-        mld = mixed_layer_inventory(ctd_profiles)
-        matched = screen_vmp_below_mixed_layer(matched, mld)
-        save_table(mld, "vmp_mixed_layer_depth_by_station")
+    mld = mixed_layer_inventory(ctd_profiles)
+    matched = screen_vmp_below_mixed_layer(matched, mld)
+    save_table(mld, "vmp_mixed_layer_depth_by_station")
     profile_summary = summarize_stage4_profiles(matched)
     coverage = build_stage4_coverage(matched, profile_summary, metadata, ctd_inventory)
     density_coverage = build_density_coverage(matched)
-
     save_table(ctd_inventory, "vmp_ctd_station_inventory")
     save_table(matched, "vmp_ctd_matched_bins")
     save_table(profile_summary, "vmp_ctd_matchup_summary")
@@ -71,14 +68,11 @@ def main() -> None:
     figure = plot_stage4_overview(matched, coverage, ctd_inventory)
     save_figure("vmp_ctd_stage4_overview", figure)
     plt.close(figure)
-
     counts = profile_summary["stage4_profile_status"].value_counts().to_dict()
-    print("Stage 4 profile status counts:", counts)
+    print("CTD association profile status counts:", counts)
     overall = coverage[coverage["section_key"].eq("ALL")].iloc[0]
     print(
-        "Stage 4 station coverage: "
-        f"{int(overall['stage4_usable_vmp_station_count'])}/"
-        f"{int(overall['planned_ctd_station_count'])} CTD stations"
+        f"CTD association station coverage: {int(overall['stage4_usable_vmp_station_count'])}/{int(overall['planned_ctd_station_count'])} CTD stations"  # noqa: E501
     )
 
 

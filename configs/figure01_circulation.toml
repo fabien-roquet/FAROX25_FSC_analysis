@@ -122,7 +122,7 @@ points = [
   [-2.856807, 62.149489],
   [-3.028523, 62.066056],
   [-3.130587, 61.982287],
-  # Revised 2026-12-14: remain on the Faroe/western side; end beside SFC.
+  # Remain on the Faroe/western side; end beside SFC.
   [-3.150000, 61.880000],
   [-3.200000, 61.790000],
   [-3.280000, 61.700000],

@@ -45,9 +45,7 @@ def test_interior_screen_keeps_measurements_and_prior_qc():
             "epsilon_qc_w_kg": [1e-6, 2e-9, np.nan, 3e-9],
         }
     )
-    inventory = pd.DataFrame(
-        {"ctd_station_id": ["A", "B"], "mixed_layer_depth_m": [13.1, np.nan]}
-    )
+    inventory = pd.DataFrame({"ctd_station_id": ["A", "B"], "mixed_layer_depth_m": [13.1, np.nan]})
     result = screen_vmp_below_mixed_layer(matched, inventory)
     assert result.included_in_stage4_product.tolist() == [False, True, False, False]
     assert result.included_before_mixed_layer_screen.tolist() == [True, True, False, True]

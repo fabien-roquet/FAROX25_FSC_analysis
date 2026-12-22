@@ -1,4 +1,4 @@
-"""Audit fresh calculations against v4 and separately declared analysis revisions."""
+"""Audit fresh calculations against released numerical expectations."""
 
 from __future__ import annotations
 
@@ -12,11 +12,10 @@ import pandas as pd
 
 from .config import load_config
 from .paths import artifact_dir, manuscript_table_path, project_root, table_path
-from .revision import analysis_revision
 
 
 def write_manuscript_tables() -> None:
-    """Export only the two tables appearing in v4, with full-precision CSVs."""
+    """Export only the two tables exported by the analysis, with full-precision CSVs."""
     budget_path = table_path("observed_volume_budget.csv")
     if budget_path.is_file():
         budget = pd.read_csv(budget_path)
@@ -51,9 +50,9 @@ def write_manuscript_tables() -> None:
             "\n".join([*lines, r"\bottomrule"]) + "\n"
         )
 
-    metrics_path = table_path("phase4_model_observation_field_metrics.csv")
-    interfaces_path = table_path("phase4_interface_comparison.csv")
-    transport_path = table_path("phase4_transport_distribution_comparison.csv")
+    metrics_path = table_path("model_comparison_model_observation_field_metrics.csv")
+    interfaces_path = table_path("model_comparison_interface_comparison.csv")
+    transport_path = table_path("model_comparison_transport_distribution_comparison.csv")
     if all(path.is_file() for path in (metrics_path, interfaces_path, transport_path)):
         metrics = pd.read_csv(metrics_path)
         annual = metrics.loc[metrics["model_period"].eq("annual")]
@@ -154,19 +153,11 @@ def evaluate(spec: dict[str, Any]) -> float:
 
 def write_number_audit() -> dict:
     checks = json.loads((project_root() / "reference/number_checks.json").read_text())
-    v4_count = len(checks)
-    revision = analysis_revision()
-    overrides = revision.get("number_expectation_overrides", {})
-    unknown = set(overrides) - {check["id"] for check in checks}
-    if unknown:
-        raise ValueError(f"Revision overrides unknown quantities: {sorted(unknown)}")
-    checks += revision.get("additional_number_checks", [])
     if len({check["id"] for check in checks}) != len(checks):
         raise ValueError("Numerical checks must have unique IDs")
     rows = []
-    for index, check in enumerate(checks):
-        v4_value = check["expected"] if index < v4_count else ""
-        expected = overrides.get(check["id"], check["expected"])
+    for check in checks:
+        expected = check["expected"]
         error = ""
         try:
             value = evaluate(check["source"])
@@ -180,13 +171,8 @@ def write_number_audit() -> dict:
                 "manuscript_location": check["location"],
                 "value": value,
                 "display_value": rendered,
-                "v4_value": v4_value,
                 "expected_value": expected,
                 "status": "match" if equal else "mismatch",
-                "v4_status": (
-                    "not_in_v4" if index >= v4_count
-                    else "match" if rendered == v4_value and not error else "changed"
-                ),
                 "source": json.dumps(check["source"], sort_keys=True),
                 "error": error,
             }
@@ -195,22 +181,17 @@ def write_number_audit() -> dict:
     checks_dir = artifact_dir() / "checks"
     checks_dir.mkdir(parents=True, exist_ok=True)
     audit.to_csv(checks_dir / "numbers.csv", index=False)
-    revisions = audit.loc[audit.v4_status.eq("changed")]
-    revisions.to_csv(checks_dir / "manuscript_revisions.csv", index=False)
     audit[["quantity", "value", "display_value", "manuscript_location", "source"]].to_csv(
         manuscript_table_path("manuscript_statistics.csv"), index=False
     )
     write_manuscript_tables()
     failures = audit.loc[
-        audit["status"].eq("mismatch"), ["quantity", "value", "display_value", "v4_value", "error"]
+        audit["status"].eq("mismatch"), ["quantity", "value", "display_value", "error"]
     ]
     if not failures.empty:
         print(failures.to_string(index=False))
     return {
         "check_count": len(rows),
-        "v4_check_count": v4_count,
-        "v4_difference_count": len(revisions),
-        "analysis_revision": revision.get("id"),
         "mismatch_count": len(failures),
         "mismatches": failures.to_dict("records"),
     }

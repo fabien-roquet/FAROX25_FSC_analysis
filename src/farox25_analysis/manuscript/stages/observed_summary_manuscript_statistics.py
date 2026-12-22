@@ -1,4 +1,4 @@
-"""Export Phase 2 statistics as CSV and LaTeX macros from generated tables."""
+"""Export Observation statistics as CSV and LaTeX macros from generated tables."""
 
 from pathlib import Path
 
@@ -102,7 +102,7 @@ statistics = {
     ),
 }
 
-phase2_statistics = pd.DataFrame(
+observed_summary_statistics = pd.DataFrame(
     [{"statistic": key, "value": value} for key, value in statistics.items()]
 )
-save_table(phase2_statistics, "phase2_manuscript_statistics")
+save_table(observed_summary_statistics, "observed_summary_manuscript_statistics")

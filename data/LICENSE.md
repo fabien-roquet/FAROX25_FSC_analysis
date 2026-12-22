@@ -23,7 +23,8 @@ attribution and access conditions. Derived model data also require a documented
 rights assessment before public redistribution.
 
 The four `raw/ADCP_CTD_processed/BathymetryPositions/Bathymetry_FSC_*.mat`
-profiles are derived from supplied shipboard multibeam bathymetry. On
+profiles and the accompanying station_bottom_support.csv are derived from
+supplied section-bottom metadata. On
 14 December 2026 the project owner relayed the provider's approval to include
 them in the GitHub analysis package, with shipboard multibeam acknowledged in
 the Figure 3 caption. They must be excluded from the FAROX-only data deposit.

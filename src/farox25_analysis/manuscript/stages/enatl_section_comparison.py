@@ -1,4 +1,4 @@
-"""Build Phase 4 model--observation comparison tables from the expanded cache."""
+"""Build Model comparison model--observation comparison tables from the expanded cache."""
 
 import numpy as np
 import pandas as pd
@@ -217,14 +217,14 @@ for section_id in section_order:
             }
         )
 
-phase4_field_metrics = pd.DataFrame.from_records(field_records)
-phase4_interface_comparison = pd.DataFrame.from_records(interface_records)
-phase4_threshold_assessment = pd.DataFrame.from_records(threshold_records)
-phase4_transport_comparison = pd.DataFrame.from_records(transport_records)
-phase4_model_daily_sections = pd.DataFrame.from_records(daily_records)
+model_comparison_field_metrics = pd.DataFrame.from_records(field_records)
+model_comparison_interface_comparison = pd.DataFrame.from_records(interface_records)
+model_comparison_threshold_assessment = pd.DataFrame.from_records(threshold_records)
+model_comparison_transport_comparison = pd.DataFrame.from_records(transport_records)
+model_comparison_model_daily_sections = pd.DataFrame.from_records(daily_records)
 
-save_table(phase4_field_metrics, "phase4_model_observation_field_metrics")
-save_table(phase4_interface_comparison, "phase4_interface_comparison")
-save_table(phase4_threshold_assessment, "phase4_density_threshold_assessment")
-save_table(phase4_transport_comparison, "phase4_transport_distribution_comparison")
-save_table(phase4_model_daily_sections, "phase4_model_daily_section_diagnostics")
+save_table(model_comparison_field_metrics, "model_comparison_model_observation_field_metrics")
+save_table(model_comparison_interface_comparison, "model_comparison_interface_comparison")
+save_table(model_comparison_threshold_assessment, "model_comparison_density_threshold_assessment")
+save_table(model_comparison_transport_comparison, "model_comparison_transport_distribution_comparison")
+save_table(model_comparison_model_daily_sections, "model_comparison_model_daily_section_diagnostics")

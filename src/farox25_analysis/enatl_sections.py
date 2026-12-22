@@ -232,9 +232,9 @@ def cache_metadata(config: dict[str, Any], geometries: list[SectionGeometry]) ->
         "vertical_mesh": data["vertical_mesh"],
         "mask": data["mask"],
         "positive_velocity_direction": "left normal to west-to-east section (northeastward)",
-        # Schema-v4 identity contains this legacy description. The operands
+        # Cache schema identity contains this legacy description. The operands
         # are Absolute Salinity and Conservative Temperature, as verified in
-        # docs/a2_teos10_consistency.md and its thermodynamic_sources.json.
+        # docs/methods.md and its thermodynamic_sources.json.
         # Preserve the literal to avoid invalidating the unchanged caches.
         "density_mean_method": "mean of daily gsw.sigma0(salinity, potential_temperature)",
         "geometry": geometry,
@@ -252,7 +252,7 @@ def exact_sections_cache_path(
     canonical = json.dumps(metadata, sort_keys=True, separators=(",", ":"))
     tag = hashlib.sha256(canonical.encode()).hexdigest()[:12]
     version = metadata["schema_version"]
-    return cache_path(f"{CACHE_PREFIX}_v{version}_{tag}.npz")
+    return cache_path(f"{CACHE_PREFIX}_schema{version}_{tag}.npz")
 
 
 def diagnostic_cache_paths(config: dict[str, Any] | None = None) -> dict[str, Path]:
@@ -274,7 +274,7 @@ def diagnostic_cache_paths(config: dict[str, Any] | None = None) -> dict[str, Pa
         canonical = json.dumps(metadata, sort_keys=True, separators=(",", ":"))
         tag = hashlib.sha256(canonical.encode()).hexdigest()[:12]
         return cache_path(
-            f"{prefix}_v{DIAGNOSTIC_CACHE_SCHEMA_VERSION}_{analysis['equation_of_state']}_{tag}.npz"
+            f"{prefix}_schema{DIAGNOSTIC_CACHE_SCHEMA_VERSION}_{analysis['equation_of_state']}_{tag}.npz"
         )
 
     return {

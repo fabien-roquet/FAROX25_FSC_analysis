@@ -1,4 +1,4 @@
-"""Stage 4 association of measured VMP dissipation with matched CTD profiles."""
+"""CTD association association of measured VMP dissipation with matched CTD profiles."""
 
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ class CTDStationProfile:
 
 
 def load_stage4_settings() -> Stage4Settings:
-    """Load Stage 4 settings and the established observational threshold."""
+    """Load CTD association settings and the established observational threshold."""
     vmp = load_config("vmp")["ctd_matchup"]
     observations = load_config("observations")["analysis"]
     return Stage4Settings(
@@ -144,7 +144,19 @@ def load_ctd_station_profiles(
         distance = _section_axis(source, "X", 1)
         depth = _section_axis(source, "Y", 0)
         station_distance = np.asarray(source["distp"], dtype=float).reshape(-1)
-        bottom = np.asarray(source["bot"], dtype=float).reshape(-1)
+        if "bot" in source:
+            bottom = np.asarray(source["bot"], dtype=float).reshape(-1)
+        else:
+            support = pd.read_csv(
+                data_path(
+                    "ADCP_CTD_processed", "BathymetryPositions", "station_bottom_support.csv"
+                ),
+                float_precision="round_trip",
+            )
+            support = support.loc[support.section_id.eq(section_key)].sort_values("station_index")
+            if support.station_index.tolist() != list(range(station_distance.size)):
+                raise ValueError(f"Incomplete station-bottom support for {section_key}")
+            bottom = support.bottom_depth_m.to_numpy(float)
         numbers = station_numbers_west_to_east(section_key, station_distance.size)
         longitude = np.asarray(source["lon"], dtype=float).reshape(-1)
         latitude = np.asarray(source["lat"], dtype=float).reshape(-1)
@@ -272,19 +284,19 @@ def attach_vmp_to_ctd(
     *,
     settings: Stage4Settings | None = None,
 ) -> pd.DataFrame:
-    """Attach processed CTD properties to every Stage 3 VMP estimate."""
+    """Attach processed CTD properties to every spectral processing VMP estimate."""
     configured = load_stage4_settings() if settings is None else settings
     if metadata["vmp_profile_id"].duplicated().any():
         raise ValueError("VMP metadata must contain one row per profile ID")
     if stage3_summary["vmp_profile_id"].duplicated().any():
-        raise ValueError("Stage 3 summary must contain one row per profile ID")
+        raise ValueError("spectral processing summary must contain one row per profile ID")
     meta_index = metadata.set_index("vmp_profile_id")
     summary_index = stage3_summary.set_index("vmp_profile_id")
     records: list[pd.DataFrame] = []
 
     for profile_id, group in bins.groupby("vmp_profile_id", sort=False):
         if profile_id not in meta_index.index or profile_id not in summary_index.index:
-            raise ValueError(f"Missing Stage 4 metadata for {profile_id}")
+            raise ValueError(f"Missing CTD association metadata for {profile_id}")
         meta = meta_index.loc[profile_id]
         stage3 = summary_index.loc[profile_id]
         station_id = str(meta["ctd_station_id"])
@@ -623,7 +635,7 @@ def plot_stage4_overview(
         x + width,
         section["stage4_usable_vmp_station_count"],
         width,
-        label="Stage 4 usable",
+        label="CTD association usable",
         color="#0570b0",
     )
     coverage_axis.set_xticks(x, section["section"], rotation=25, ha="right")
@@ -631,6 +643,6 @@ def plot_stage4_overview(
     coverage_axis.set_title("Section coverage")
     coverage_axis.grid(axis="y", color="0.9")
     coverage_axis.legend(fontsize=8)
-    figure.suptitle("FAROX25 VMP–CTD Stage 4 association", fontsize=13)
+    figure.suptitle("FAROX25 VMP–CTD CTD association association", fontsize=13)
     figure.tight_layout()
     return figure

@@ -97,7 +97,7 @@ elevated_epsilon_threshold_w_kg = 1.0e-8
 bootstrap_replicates = 5000
 bootstrap_random_seed = 2507
 
-# The T-S visualization plots complete CTD curves, uses the Figure A2 viewport,
+# The T-S visualization plots complete CTD curves, uses the configured T-S viewport,
 # and overlays resolvable vertical bins only where direct VMP data are present.
 ts_plot_salinity_min_g_kg = 35.0
 ts_plot_salinity_max_g_kg = 35.14

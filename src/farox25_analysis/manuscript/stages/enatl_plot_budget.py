@@ -139,5 +139,12 @@ if proxy_axis is not None:
         clip_on=False,
     )
 
+# Keep two-month labels and mark every intervening calendar month on both panels.
+for time_axis in (axis, proxy_axis):
+    if time_axis is not None:
+        time_axis.xaxis.set_minor_locator(mdates.MonthLocator())
+        time_axis.tick_params(axis="x", which="minor", length=3.5, width=0.7)
+        time_axis.grid(axis="x", which="minor", alpha=0.12, linestyle=":")
+
 save_all_figures("enatl60_dense_layer_budget_timeseries")
 plt.close(figure)

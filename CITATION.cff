@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite the FAROX25 FSC manuscript and the input datasets when available."
+message: "Cite this software release, the FAROX25 study and the input datasets."
 title: "FAROX25 FSC reproducible analysis"
 type: software
 license: MIT

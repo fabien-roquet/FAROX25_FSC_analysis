@@ -37,7 +37,7 @@ def lighten(cmap):
 
 def save_section_figure(name, datasets, cache, *, model=False):
     ns = {
-        "r19_limits": shared_depth_limits(datasets, cache),
+        "section_depth_limits": shared_depth_limits(datasets, cache),
         "section_order": list(datasets),
         "combined_datasets": datasets,
         "enatl_exact_sections": cache,
@@ -51,7 +51,7 @@ def save_section_figure(name, datasets, cache, *, model=False):
     figure.set_layout_engine(None)
     figure.set_size_inches(13.5, 13.8)
     axes = figure.axes[:12]
-    limits = ns["r19_limits"]
+    limits = ns["section_depth_limits"]
     scale = (0.94 - 0.16 - 3 * 0.045) / sum(limits)
     top = 0.94
     model_sections = ns["enatl_exact_sections"]["sections"]
@@ -78,10 +78,16 @@ def save_section_figure(name, datasets, cache, *, model=False):
                 axis.set_title(axis.get_title(), pad=24)
             if model:
                 axis.scatter(
-                    stations, np.ones_like(stations),
+                    stations,
+                    np.ones_like(stations),
                     transform=axis.get_xaxis_transform(),
-                    marker="v", s=18, facecolor="black", edgecolor="white",
-                    linewidth=0.45, clip_on=False, zorder=10,
+                    marker="v",
+                    s=18,
+                    facecolor="black",
+                    edgecolor="white",
+                    linewidth=0.45,
+                    clip_on=False,
+                    zorder=10,
                 )
             for position, number in zip(stations, numbers):
                 axis.text(

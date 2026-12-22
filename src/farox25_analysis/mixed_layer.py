@@ -98,19 +98,19 @@ def mixed_layer_inventory(profiles: dict) -> pd.DataFrame:
     return pd.DataFrame.from_records(records)
 
 
-def screen_vmp_below_mixed_layer(
-    matched: pd.DataFrame, inventory: pd.DataFrame
-) -> pd.DataFrame:
+def screen_vmp_below_mixed_layer(matched: pd.DataFrame, inventory: pd.DataFrame) -> pd.DataFrame:
     """Preserve all estimates/QC, restricting the analysis inclusion flag only.
 
-    Native full-window depth bounds are compact Stage 3 inputs. Missing bounds
+    Native full-window depth bounds are compact spectral processing inputs. Missing bounds
     on a previously supported estimate indicate an incomplete data bundle and
     must fail the build, rather than silently dropping a station. Unresolved
     CTD MLDs are explicitly excluded; epsilon magnitude never enters this mask.
     """
     columns = ["spectral_window_minimum_depth_m", "spectral_window_maximum_depth_m"]
     if not set(columns).issubset(matched.columns):
-        raise ValueError("VMP inputs lack full spectral-window depth bounds; rebuild Stage 3.")
+        raise ValueError(
+            "VMP inputs lack full spectral-window depth bounds; rebuild spectral processing."
+        )
     if inventory.ctd_station_id.duplicated().any():
         raise ValueError("Mixed-layer inventory must contain unique CTD station IDs")
     result = matched.copy()

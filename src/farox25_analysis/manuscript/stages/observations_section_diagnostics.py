@@ -1,4 +1,4 @@
-"""Calculate Phase 3 section and cruise-day ADT diagnostics."""
+"""Calculate Section section and cruise-day ADT diagnostics."""
 
 from pathlib import Path
 
@@ -54,8 +54,8 @@ adt_latitude = _coord_name(adt_dataset, ("latitude", "lat"))
 adt_longitude = _coord_name(adt_dataset, ("longitude", "lon"))
 
 records = []
-phase3_interface_depths = {}
-phase3_adt_lines = {}
+section_diagnostics_interface_depths = {}
+section_diagnostics_adt_lines = {}
 
 for section in section_order:
     ds = combined_datasets[section]
@@ -73,7 +73,7 @@ for section in section_order:
 
     interface = _interface_depth(ds, threshold)
     interface[~section_mask] = np.nan
-    phase3_interface_depths[section] = interface
+    section_diagnostics_interface_depths[section] = interface
 
     sigma = np.asarray(ds["sigma"].values, float)
     velocity = np.asarray(ds["absgvel"].values, float)
@@ -91,7 +91,7 @@ for section in section_order:
             adt_longitude: xr.DataArray(longitude[section_mask], dims="point"),
         }
     ).values
-    phase3_adt_lines[section] = np.asarray(adt_line, float)
+    section_diagnostics_adt_lines[section] = np.asarray(adt_line, float)
 
     valid_interface = interface[np.isfinite(interface)]
     valid_adt = np.asarray(adt_line, float)[np.isfinite(adt_line)]
@@ -123,21 +123,21 @@ for section in section_order:
         }
     )
 
-phase3_section_summary = pd.DataFrame.from_records(records)
-save_table(phase3_section_summary, "phase3_synoptic_section_summary")
+section_diagnostics_section_summary = pd.DataFrame.from_records(records)
+save_table(section_diagnostics_section_summary, "section_diagnostics_synoptic_section_summary")
 
-jet_speed = np.abs(phase3_section_summary["dense_jet_core_velocity_cm_s"])
-jet_depth = phase3_section_summary["dense_jet_core_depth_m"]
-interface_median = phase3_section_summary["interface_depth_median_m"]
-adt_range = phase3_section_summary["adt_section_range_cm"]
+jet_speed = np.abs(section_diagnostics_section_summary["dense_jet_core_velocity_cm_s"])
+jet_depth = section_diagnostics_section_summary["dense_jet_core_depth_m"]
+interface_median = section_diagnostics_section_summary["interface_depth_median_m"]
+adt_range = section_diagnostics_section_summary["adt_section_range_cm"]
 occupation_start = pd.to_datetime(
-    phase3_section_summary.set_index("section_id")["occupation_start"]
+    section_diagnostics_section_summary.set_index("section_id")["occupation_start"]
 )
 end_section_start_separation_days = int(
     (occupation_start["FSC_South"] - occupation_start["FSC_North"]).days
 )
 
-phase3_statistics = pd.DataFrame(
+section_diagnostics_statistics = pd.DataFrame(
     [
         {"statistic": "dense_jet_core_speed_min_cm_s", "value": jet_speed.min()},
         {"statistic": "dense_jet_core_speed_max_cm_s", "value": jet_speed.max()},
@@ -153,4 +153,4 @@ phase3_statistics = pd.DataFrame(
         },
     ]
 )
-save_table(phase3_statistics, "phase3_manuscript_statistics")
+save_table(section_diagnostics_statistics, "section_diagnostics_manuscript_statistics")

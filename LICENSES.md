@@ -11,7 +11,6 @@ The project owner's publication choices, confirmed on 14 December 2026, are:
 | eNATL60 input subsets and derived model intermediates | Document applicable source terms before redistribution; not covered by the original-observation grant |
 
 The software license does not apply to the scientific input datasets.
-For a mixed code/data Zenodo deposit, declare the applicable licenses and
+For component archives, declare the applicable licenses and
 provide a file-to-license mapping; do not label every uploaded file MIT or
-CC BY 4.0 indiscriminately. Existing local bundles made before the license
-decision must be rebuilt before publication.
+CC BY 4.0 indiscriminately. The data-source licenses must be declared in each archived component.

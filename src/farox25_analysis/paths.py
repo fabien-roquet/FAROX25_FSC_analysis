@@ -15,16 +15,8 @@ def project_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
 
-def baseline_v4_enabled() -> bool:
-    """Select the preserved v4 inputs and methods for a historical rebuild."""
-    return os.environ.get("FAROX_BASELINE_V4") == "1"
-
-
 def released_input_path(relative: str) -> Path:
-    """Resolve a released input, using a preserved v4 copy when requested."""
-    preserved = project_root() / "reference/v4" / relative
-    if baseline_v4_enabled() and preserved.is_file():
-        return preserved
+    """Resolve a released input relative to the project root."""
     return project_root() / relative
 
 
@@ -75,7 +67,6 @@ def vmp_data_dir() -> Path:
     override = os.environ.get("FAROX_VMP_DATA_DIR")
     if override:
         return Path(override).expanduser().resolve()
-
     config_file = project_root() / "configs" / "vmp.toml"
     with config_file.open("rb") as stream:
         configured = Path(tomllib.load(stream)["data"]["path"]).expanduser()
@@ -86,9 +77,6 @@ def vmp_data_dir() -> Path:
 
 def data_path(*parts: str) -> Path:
     """Build a path below the observational data directory."""
-    preserved = project_root().joinpath("reference/v4/data/raw", *parts)
-    if baseline_v4_enabled() and preserved.is_file():
-        return preserved
     return observation_data_dir().joinpath(*parts)
 
 

@@ -1,4 +1,4 @@
-"""Stage 3 shear-probe dissipation estimates from ODAS-converted VMP files.
+"""spectral processing shear-probe dissipation estimates from ODAS-converted VMP files.
 
 The spectral implementation follows the Rockland ODAS 4.5.1 defaults used by
 the supplied ``quick_look`` workflow: 2 s FFTs, 8 s estimates with 50% overlap,
@@ -42,7 +42,7 @@ class ProbeCalibration:
 
 @dataclass(frozen=True)
 class DissipationSettings:
-    """Numerical, calibration, and bin-QC settings for Stage 3."""
+    """Numerical, calibration, and bin-QC settings for spectral processing."""
 
     fft_length_seconds: float
     estimate_length_seconds: float
@@ -83,7 +83,7 @@ class SpectralEstimate:
 
 
 def load_dissipation_settings() -> DissipationSettings:
-    """Load Stage 3 settings and the two probe calibrations."""
+    """Load spectral processing settings and the two probe calibrations."""
     config = load_config("vmp")
     values = config["dissipation"]
     calibration = values["calibration"]
@@ -400,7 +400,7 @@ def estimate_epsilon_from_spectrum(
 def _required_fast(profile: VMPProfile, name: str) -> FloatArray:
     value = getattr(profile, name)
     if value is None:
-        raise ValueError(f"{profile.path}: Stage 3 requires fast channel {name}")
+        raise ValueError(f"{profile.path}: spectral processing requires fast channel {name}")
     return value
 
 
@@ -683,7 +683,7 @@ def summarize_dissipation_profiles(
 
 
 def plot_dissipation_overview(bins: pd.DataFrame) -> Figure:
-    """Plot all Stage 3 profiles and probe agreement without spatial inference."""
+    """Plot all spectral processing profiles and probe agreement without spatial inference."""
     figure, axes = plt.subplots(1, 2, figsize=(12, 7))
     profiles, agreement = axes
     colors = {
@@ -719,7 +719,7 @@ def plot_dissipation_overview(bins: pd.DataFrame) -> Figure:
     profiles.invert_yaxis()
     profiles.set_xlabel(r"Combined $\epsilon$ (W kg$^{-1}$)")
     profiles.set_ylabel("Pressure (dbar)")
-    profiles.set_title("Retained Stage 3 profile estimates")
+    profiles.set_title("Retained spectral processing profile estimates")
     profiles.grid(color="0.9", which="both")
     profiles.legend(fontsize=8)
 
@@ -750,7 +750,7 @@ def plot_profile_dissipation(profile_id: str, bins: pd.DataFrame) -> Figure:
     """Plot epsilon, probe ratio, and kinematics for one profile."""
     subset = bins[bins["vmp_profile_id"].eq(profile_id)].sort_values("pressure_dbar")
     if subset.empty:
-        raise ValueError(f"No Stage 3 estimates for {profile_id}")
+        raise ValueError(f"No spectral processing estimates for {profile_id}")
     figure, axes = plt.subplots(1, 3, figsize=(11, 7), sharey=True)
     epsilon_axis, ratio_axis, speed_axis = axes
     epsilon_axis.plot(subset["epsilon_sh1_w_kg"], subset["pressure_dbar"], label="sh1")
@@ -784,7 +784,7 @@ def plot_profile_dissipation(profile_id: str, bins: pd.DataFrame) -> Figure:
     for axis in axes:
         axis.grid(color="0.9", which="both")
     figure.suptitle(
-        f"{profile_id}: provisional ODAS-equivalent Stage 3 dissipation",
+        f"{profile_id}: provisional ODAS-equivalent spectral processing dissipation",
         fontsize=11,
     )
     figure.tight_layout()

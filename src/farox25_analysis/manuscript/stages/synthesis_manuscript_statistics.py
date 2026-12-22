@@ -46,7 +46,7 @@ statistics = {
     ),
 }
 
-phase6_statistics = pd.DataFrame(
+synthesis_statistics = pd.DataFrame(
     [{"statistic": name, "value": value} for name, value in statistics.items()]
 )
-save_table(phase6_statistics, "phase6_manuscript_statistics")
+save_table(synthesis_statistics, "synthesis_manuscript_statistics")

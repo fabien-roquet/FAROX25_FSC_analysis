@@ -9,7 +9,7 @@ from farox25_analysis.paths import table_path
 from farox25_analysis.tables import save_table
 
 if not duacs_proxy_available:
-    print("Phase 5 manuscript statistics pending the historical DUACS input.")
+    print("Analysis statistics pending the historical DUACS input.")
 else:
     scale_metrics = duacs_proxy_temporal_scale_validation.set_index("window_days")
     daily = scale_metrics.loc[1]
@@ -76,7 +76,7 @@ else:
         ),
         "duacs_mean_bottom_clip_fraction": float(np.nanmean(duacs_bottom_clip)),
     }
-    phase5_statistics = pd.DataFrame(
+    storage_proxy_statistics = pd.DataFrame(
         [{"statistic": name, "value": value} for name, value in statistics.items()]
     )
-    save_table(phase5_statistics, "phase5_manuscript_statistics")
+    save_table(storage_proxy_statistics, "storage_proxy_manuscript_statistics")

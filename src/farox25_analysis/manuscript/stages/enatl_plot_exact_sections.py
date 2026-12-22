@@ -11,7 +11,7 @@ from matplotlib.colors import TwoSlopeNorm
 from farox25_analysis.plotting import save_all_figures
 plt.rcParams["hatch.linewidth"] = 0.35
 presentation_cache = load_cache()
-r19_limits = shared_depth_limits(combined_datasets, presentation_cache)
+section_depth_limits = shared_depth_limits(combined_datasets, presentation_cache)
 save_sections = partial(save_section_figure, datasets=combined_datasets,
                         cache=presentation_cache, model=True)
 
@@ -141,7 +141,7 @@ def plot_period(period, filename):
             axis.fill_between(
                 distance,
                 bathymetry,
-                r19_limits[row],
+                section_depth_limits[row],
                 color="0.88", hatch="/",
                 edgecolor="0.55",
                 linewidth=0.6,

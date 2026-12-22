@@ -1,4 +1,4 @@
-"""The eleven figures and calculation stages used by manuscript v4."""
+"""The eleven figures and calculation stages used by the study."""
 
 from dataclasses import dataclass
 
@@ -26,19 +26,19 @@ FIGURE_TARGETS = {
     ),
     "fig02": FigureTarget(
         "CTD positions and VMP availability",
-        OBS_SETUP + ("observations_phase3_diagnostics", "observations_plot_cruise_sampling"),
+        OBS_SETUP + ("observations_section_diagnostics", "observations_plot_cruise_sampling"),
         "farox25_section_locations_occupations.png",
         "fig02_farox25_section_locations_occupations.png",
     ),
     "fig03": FigureTarget(
         "Observed hydrography and velocity",
-        OBS_SETUP + ("observations_phase3_diagnostics", "observations_plot_synoptic_sections"),
+        OBS_SETUP + ("observations_section_diagnostics", "observations_plot_synoptic_sections"),
         "observed_synoptic_hydrography_velocity_sections.png",
         "fig03_observed_velocity.png",
     ),
     "fig04": FigureTarget(
         "Mean cruise ADT and upper-ocean currents",
-        OBS_SETUP + ("observations_phase3_diagnostics", "observations_plot_cruise_adt"),
+        OBS_SETUP + ("observations_section_diagnostics", "observations_plot_cruise_adt"),
         "observed_mean_adt_surface_velocity_2025_07_04_08.png",
         "fig04_mean_adt_surface_velocity.png",
     ),
@@ -91,7 +91,7 @@ FIGURE_TARGETS = {
             "enatl_prepare_exact_sections",
             "enatl_density_threshold_calibration",
             "enatl_section_comparison",
-            "phase4_manuscript_statistics",
+            "model_comparison_manuscript_statistics",
             "enatl_plot_exact_sections",
         ),
         "enatl60_farox_exact_section_annual_means.png",
@@ -133,7 +133,7 @@ NUMBER_STAGES = SSH_PROXY_SETUP + (
     "observations_bulk_mixing",
     "vmp_prepare_matched",
     "observations_vmp_mixing",
-    "observations_phase3_diagnostics",
+    "observations_section_diagnostics",
     "observations_volume_timeseries",
     "observations_volume_tendency",
     "observations_volume_budget",
@@ -143,8 +143,8 @@ NUMBER_STAGES = SSH_PROXY_SETUP + (
     "enatl_density_threshold_calibration",
     "enatl_section_comparison",
     "duacs_volume_proxy",
-    "phase2_manuscript_statistics",
-    "phase4_manuscript_statistics",
-    "phase5_manuscript_statistics",
-    "phase6_manuscript_statistics",
+    "observed_summary_manuscript_statistics",
+    "model_comparison_manuscript_statistics",
+    "storage_proxy_manuscript_statistics",
+    "synthesis_manuscript_statistics",
 )

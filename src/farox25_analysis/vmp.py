@@ -96,7 +96,7 @@ def read_odas_mat(path: str | Path, *, include_fast: bool = False) -> VMPProfile
     """Read the analysis channels from one ODAS-converted MATLAB file.
 
     The supplied files are MATLAB v5 files produced by ``odas_p2mat``. Fast
-    shear and accelerometer channels are optional because Stage 2 kinematic QC
+    shear and accelerometer channels are optional because kinematic QC kinematic QC
     only needs the much smaller slow-channel arrays.
     """
     source = Path(path)
@@ -241,13 +241,20 @@ def converted_vmp_station_inventory() -> pd.DataFrame:
     metadata = load_vmp_metadata()
     inventory = pd.read_csv(data_path("VMP/converted_profile_inventory.csv"))
     available = metadata.loc[metadata.mat_file.isin(inventory.mat_file)].copy()
-    available["ctd_station_number"] = (
-        available.ctd_station_id.str.extract(r"(\d+)", expand=False).astype(int)
-    )
+    available["ctd_station_number"] = available.ctd_station_id.str.extract(
+        r"(\d+)", expand=False
+    ).astype(int)
     return (
         available.groupby(
-            ["section_key", "ctd_station_id", "ctd_station_number", "latitude_deg_n",
-             "longitude_deg_e"], as_index=False, dropna=False,
+            [
+                "section_key",
+                "ctd_station_id",
+                "ctd_station_number",
+                "latitude_deg_n",
+                "longitude_deg_e",
+            ],
+            as_index=False,
+            dropna=False,
         )
         .agg(
             vmp_profile_count=("vmp_profile_id", "nunique"),

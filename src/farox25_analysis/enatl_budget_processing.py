@@ -190,7 +190,7 @@ ndays = len(all_dates)
 # DECIDE WHAT NEEDS COMPUTING
 # =====================================================================
 need_budget = FORCE_RECOMPUTE or not BUDGET_CACHE_FILE.exists()
-need_along_channel = False  # Manuscript v4 uses exact sections only.
+need_along_channel = False  # the study uses exact sections only.
 need_mesh = need_budget or need_along_channel
 require_enatl_processing(
     [

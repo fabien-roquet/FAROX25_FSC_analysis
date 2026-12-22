@@ -65,31 +65,3 @@ def test_ambiguous_number_selector_is_rejected(tmp_path, monkeypatch) -> None:
     pd.DataFrame({"value": [1, 2]}).to_csv(table_path("values.csv"), index=False)
     with pytest.raises(ValueError, match="Expected one row"):
         evaluate({"table": "values.csv", "column": "value"})
-
-
-def test_declared_revision_keeps_v4_visible_and_rejects_unexpected_changes(
-    tmp_path, monkeypatch
-) -> None:
-    monkeypatch.setenv("FAROX_PROJECT_ROOT", str(tmp_path))
-    monkeypatch.delenv("FAROX_OUTPUT_DIR", raising=False)
-    monkeypatch.delenv("FAROX_BASELINE_V4", raising=False)
-    reference = tmp_path / "reference"
-    reference.mkdir()
-    (reference / "number_checks.json").write_text(json.dumps([{
-        "id": "stations", "expected": "25", "format": ".0f", "location": "Methods",
-        "source": {"table": "coverage.csv", "column": "count"},
-    }]))
-    (reference / "analysis_revision.json").write_text(json.dumps({
-        "id": "new-recordings", "number_expectation_overrides": {"stations": "28"},
-    }))
-    pd.DataFrame({"count": [28]}).to_csv(table_path("coverage.csv"), index=False)
-    audit = write_number_audit()
-    assert audit["mismatch_count"] == 0
-    assert audit["v4_difference_count"] == 1
-    row = pd.read_csv(tmp_path / "outputs/checks/manuscript_revisions.csv").iloc[0]
-    assert row.v4_value == 25 and row.display_value == 28
-    pd.DataFrame({"count": [29]}).to_csv(table_path("coverage.csv"), index=False)
-    assert write_number_audit()["mismatch_count"] == 1
-    monkeypatch.setenv("FAROX_BASELINE_V4", "1")
-    pd.DataFrame({"count": [25]}).to_csv(table_path("coverage.csv"), index=False)
-    assert write_number_audit()["mismatch_count"] == 0

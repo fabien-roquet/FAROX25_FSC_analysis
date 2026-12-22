@@ -44,7 +44,7 @@ def print_preflight(directory: Path) -> bool:
     if extras:
         print("Additional MAT files not referenced by metadata: " + ", ".join(extras))
     ready = directory.is_dir() and bool(expected & available)
-    print("Partial Stage 2 QC can run." if ready else "No readable VMP input set was found.")
+    print("Partial kinematic QC QC can run." if ready else "No readable VMP input set was found.")
     return ready
 
 

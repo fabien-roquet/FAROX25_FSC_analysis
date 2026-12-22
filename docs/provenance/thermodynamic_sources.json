@@ -1,6 +1,4 @@
 {
-  "audit": "A2",
-  "date": "2026-11-12",
   "model_configuration_commit": "2f3744b2d552b6bfe549cb32e4d2e7abb2f232ed",
   "observations": {
     "input_level": "supplied gridded ADCP_CTD_processed products; no raw CTD/LADCP rerun",
@@ -76,5 +74,6 @@
     "https://www.teos-10.org/pubs/gsw/html/gsw_sigma0.html",
     "https://www.teos-10.org/pubs/gsw/html/gsw_SA_from_SP.html",
     "https://www.teos-10.org/pubs/gsw/html/gsw_CT_from_pt.html"
-  ]
+  ],
+  "source_checked_date": "2026-11-12"
 }

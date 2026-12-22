@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import tomllib
 from typing import Any
 
 import cartopy.crs as ccrs
@@ -12,18 +11,11 @@ from matplotlib.patches import FancyArrowPatch
 from matplotlib.path import Path
 
 from .config import load_config
-from .paths import baseline_v4_enabled, project_root
 
 
 def load_figure01_circulation() -> dict[str, Any]:
     """Load and validate the code-native Figure 1 circulation overlay."""
-    if baseline_v4_enabled():
-        with (project_root() / "reference/v4/configs/figure01_circulation.toml").open(
-            "rb"
-        ) as stream:
-            config = tomllib.load(stream)
-    else:
-        config = load_config("figure01_circulation")
+    config = load_config("figure01_circulation")
     provenance = config.get("provenance", {})
     arrows = config.get("arrows", [])
     labels = config.get("labels", [])
@@ -45,18 +37,12 @@ def plot_figure01_circulation(ax: Axes) -> None:
     config = load_figure01_circulation()
     rendering = config["rendering"]
     geographic = ccrs.PlateCarree()
-
     for arrow in config["arrows"]:
         coordinates = np.asarray(arrow["points"], dtype=float)
         projected = ax.projection.transform_points(
-            geographic,
-            coordinates[:, 0],
-            coordinates[:, 1],
+            geographic, coordinates[:, 0], coordinates[:, 1]
         )[:, :2]
-        path = Path(
-            projected,
-            [Path.MOVETO] + [Path.LINETO] * (len(projected) - 1),
-        )
+        path = Path(projected, [Path.MOVETO] + [Path.LINETO] * (len(projected) - 1))
         patch = FancyArrowPatch(
             path=path,
             arrowstyle="-|>",
@@ -70,9 +56,8 @@ def plot_figure01_circulation(ax: Axes) -> None:
         )
         patch.set_clip_path(ax.patch)
         ax.add_patch(patch)
-
     for label in config["labels"]:
-        revised = not baseline_v4_enabled()
+        styled = True
         water_mass = label.get("kind") == "water_mass"
         ax.text(
             label["longitude"],
@@ -84,17 +69,17 @@ def plot_figure01_circulation(ax: Axes) -> None:
             color=label["color"],
             fontsize=float(rendering["label_fontsize_pt"]),
             fontweight=rendering["label_weight"],
-            **({"fontstyle": "italic" if water_mass else "normal"} if revised else {}),
+            **{"fontstyle": "italic" if water_mass else "normal"} if styled else {},
             bbox={
                 "facecolor": label["background"],
-                "edgecolor": label["color"] if revised else "none",
+                "edgecolor": label["color"] if styled else "none",
                 **(
                     {
                         "linewidth": 0.5,
                         "alpha": 0.95,
                         "boxstyle": "round,pad=0.15" if water_mass else "square,pad=0.12",
                     }
-                    if revised
+                    if styled
                     else {}
                 ),
                 "pad": float(rendering["label_box_pad"]),

@@ -1,1 +1,1 @@
-"""Standalone stages used to reproduce manuscript v4."""
+"""Standalone stages used to reproduce the study."""

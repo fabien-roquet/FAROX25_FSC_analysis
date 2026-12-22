@@ -18,7 +18,6 @@ data/raw/VMP/*
 data/intermediate/
 data/cartopy/
 reference/figures/
-reference/v4/data/
 !data/raw/VMP/vmp_ctd_matchup.csv
 !data/raw/VMP/converted_profile_inventory.csv
 # Provider-approved section bathymetry accompanies the code, not FAROX data.
@@ -28,3 +27,5 @@ data/raw/ADCP_CTD_processed/*
 data/raw/ADCP_CTD_processed/BathymetryPositions/*
 !data/raw/ADCP_CTD_processed/BathymetryPositions/Bathymetry_FSC_*.mat
 !data/raw/ADCP_CTD_processed/BathymetryPositions/README.md
+
+!data/raw/ADCP_CTD_processed/BathymetryPositions/station_bottom_support.csv

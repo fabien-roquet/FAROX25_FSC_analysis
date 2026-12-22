@@ -1,4 +1,4 @@
-"""Export Phase 4 comparison statistics and manuscript LaTeX macros."""
+"""Export Model comparison comparison statistics and manuscript LaTeX macros."""
 
 from pathlib import Path
 
@@ -10,31 +10,31 @@ from farox25_analysis.paths import table_path
 from farox25_analysis.tables import save_table
 
 
-annual_fields = phase4_field_metrics[phase4_field_metrics["model_period"] == "annual"]
-annual_interface = phase4_interface_comparison[
-    phase4_interface_comparison["model_period"] == "annual"
+annual_fields = model_comparison_field_metrics[model_comparison_field_metrics["model_period"] == "annual"]
+annual_interface = model_comparison_interface_comparison[
+    model_comparison_interface_comparison["model_period"] == "annual"
 ]
-july_interface = phase4_interface_comparison[phase4_interface_comparison["model_period"] == "july"]
-annual_transport = phase4_transport_comparison[
-    (phase4_transport_comparison["model_period"] == "annual")
-    & (phase4_transport_comparison["layer"] == "dense")
-    & (phase4_transport_comparison["component"] == "net_transport_sv")
+july_interface = model_comparison_interface_comparison[model_comparison_interface_comparison["model_period"] == "july"]
+annual_transport = model_comparison_transport_comparison[
+    (model_comparison_transport_comparison["model_period"] == "annual")
+    & (model_comparison_transport_comparison["layer"] == "dense")
+    & (model_comparison_transport_comparison["component"] == "net_transport_sv")
 ]
-july_transport = phase4_transport_comparison[
-    (phase4_transport_comparison["model_period"] == "july")
-    & (phase4_transport_comparison["layer"] == "dense")
-    & (phase4_transport_comparison["component"] == "net_transport_sv")
+july_transport = model_comparison_transport_comparison[
+    (model_comparison_transport_comparison["model_period"] == "july")
+    & (model_comparison_transport_comparison["layer"] == "dense")
+    & (model_comparison_transport_comparison["component"] == "net_transport_sv")
 ]
-threshold_observed = phase4_threshold_assessment[
-    phase4_threshold_assessment["source"] == "FAROX25 July 2025"
+threshold_observed = model_comparison_threshold_assessment[
+    model_comparison_threshold_assessment["source"] == "FAROX25 July 2025"
 ]
-threshold_model = phase4_threshold_assessment[
-    phase4_threshold_assessment["source"] == "eNATL60 annual"
+threshold_model = model_comparison_threshold_assessment[
+    model_comparison_threshold_assessment["source"] == "eNATL60 annual"
 ]
-phase4_observed_threshold = float(
+model_comparison_observed_threshold = float(
     load_config("observations")["analysis"]["sigma0_threshold_kg_m3"]
 )
-phase4_model_threshold = float(
+model_comparison_model_threshold = float(
     enatl_exact_sections["model_equivalent_sigma0_threshold_kg_m3"]
 )
 
@@ -66,14 +66,14 @@ calibrated_interface = _one_row(
     density_threshold_calibration,
     scope="pooled",
     model_period="annual",
-    model_sigma0_threshold_kg_m3=phase4_model_threshold,
+    model_sigma0_threshold_kg_m3=model_comparison_model_threshold,
 )
 recommendation = density_threshold_recommendation.iloc[0]
 
 
 statistics = {
-    "observed_sigma0_threshold_kg_m3": phase4_observed_threshold,
-    "model_equivalent_sigma0_threshold_kg_m3": phase4_model_threshold,
+    "observed_sigma0_threshold_kg_m3": model_comparison_observed_threshold,
+    "model_equivalent_sigma0_threshold_kg_m3": model_comparison_model_threshold,
     "hydrographic_optimum_sigma0_kg_m3": recommendation["hydrographic_optimum_sigma0_kg_m3"],
     "model_equivalent_annual_pooled_interface_bias_m": calibrated_interface[
         "interface_depth_bias_m"
@@ -113,7 +113,7 @@ statistics = {
     "observed_net_inside_july_p10_p90_count": _inside_count(july_transport),
 }
 
-phase4_statistics = pd.DataFrame(
+model_comparison_statistics = pd.DataFrame(
     [{"statistic": name, "value": value} for name, value in statistics.items()]
 )
-save_table(phase4_statistics, "phase4_manuscript_statistics")
+save_table(model_comparison_statistics, "model_comparison_manuscript_statistics")

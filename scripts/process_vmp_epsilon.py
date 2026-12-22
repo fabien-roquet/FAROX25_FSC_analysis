@@ -1,4 +1,4 @@
-"""Run Stage 3 VMP shear-probe dissipation processing from converted MAT files."""
+"""Run spectral processing VMP shear-probe dissipation processing from converted MAT files."""
 
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ def main() -> None:
     parser.add_argument(
         "--no-detailed-diagnostics",
         action="store_true",
-        help="write only the Stage 3 tables and overview",
+        help="write only the spectral processing tables and overview",
     )
     args = parser.parse_args()
 
@@ -56,14 +56,14 @@ def main() -> None:
     requested = args.profiles or list(loaded)
     unknown = sorted(set(requested) - set(loaded))
     if unknown:
-        raise SystemExit("Profiles unavailable for Stage 3: " + ", ".join(unknown))
+        raise SystemExit("Profiles unavailable for spectral processing: " + ", ".join(unknown))
 
     settings = load_dissipation_settings()
     products: list[pd.DataFrame] = []
     indexed_qc = qc_table.set_index("vmp_profile_id")
     for profile_id in requested:
         profile, selection = loaded[profile_id]
-        print(f"Processing Stage 3 dissipation: {profile_id}")
+        print(f"Processing spectral processing dissipation: {profile_id}")
         profile_metadata = indexed_qc.loc[profile_id].copy()
         profile_metadata["vmp_profile_id"] = profile_id
         products.append(
@@ -95,7 +95,7 @@ def main() -> None:
         plt.close(figure)
 
     counts = summary["stage3_profile_status"].value_counts().to_dict()
-    print(f"Stage 3 profile status counts: {counts}")
+    print(f"spectral processing profile status counts: {counts}")
     print(f"Calibration status: {settings.calibration_status}")
 
 

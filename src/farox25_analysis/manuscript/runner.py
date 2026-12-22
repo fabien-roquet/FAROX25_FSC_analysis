@@ -7,16 +7,13 @@ from pathlib import Path
 from typing import Any
 
 from farox25_analysis.config import load_config
-from farox25_analysis.paths import baseline_v4_enabled, project_root
+from farox25_analysis.paths import project_root
 
 STAGE_DIRECTORY = Path(__file__).with_name("stages")
 
 
 def stage_path(name: str) -> Path:
     """Resolve a descriptive stage name to its source file."""
-    preserved = project_root() / "reference/v4/stages" / f"{name}.py"
-    if baseline_v4_enabled() and preserved.is_file():
-        return preserved
     path = STAGE_DIRECTORY / f"{name}.py"
     if not path.is_file():
         raise FileNotFoundError(f"Unknown analysis stage: {name!r} ({path})")
@@ -32,8 +29,6 @@ def run_stages(stages: Iterable[str], initial: Mapping[str, Any] | None = None) 
     cartopy.config["data_dir"] = project_root() / "data/cartopy"
     namespace: dict[str, Any] = {
         "__name__": "__farox25_analysis_stage__",
-        # Establishes the section-plot setup. Later transport stages
-        # intentionally use their own 8x horizontal/vertical constants.
         "UPSAMPLE": 12,
         "UPSAMPLE_X": 8,
         "UPSAMPLE_Z": 8,
@@ -43,7 +38,6 @@ def run_stages(stages: Iterable[str], initial: Mapping[str, Any] | None = None) 
     }
     if initial:
         namespace.update(initial)
-
     for stage in stages:
         path = stage_path(stage)
         namespace["__file__"] = str(path)
