@@ -1,7 +1,5 @@
 # License scope
 
-The project owner's publication choices, confirmed on 14 December 2026, are:
-
 | Component | License |
 | --- | --- |
 | Original analysis code and associated software documentation | MIT, in `LICENSE` |
@@ -12,9 +10,6 @@ The project owner's publication choices, confirmed on 14 December 2026, are:
 | Bundled eNATL60 derived model intermediates | Retain applicable model-source terms and attribution; the documentation archive license does not by itself establish native-output licensing. Not covered by the original-observation grant. |
 
 The software license does not apply to the scientific input datasets.
-For component archives, declare the applicable licenses and
-provide a file-to-license mapping; do not label every uploaded file MIT or
-CC BY 4.0 indiscriminately. The data-source licenses must be declared in each archived component.
 
 The model and external reproduction ZIPs are included in the repository's
 `data/` directory. Bundling them with MIT-licensed code does not change their

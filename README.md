@@ -38,23 +38,28 @@ Selective extraction preserves this README: each ZIP also has its own root-level
 README and manifest. Extracted copies are ignored by Git; the ZIPs are tracked.
 No separate model/external-data download or annual model processing is required.
 
-Download the two processed-observation archives from the
-[FAROX25 data record](https://doi.org/10.5281/zenodo.25491148), save them outside
-this repository, then extract their `data/` directories here:
+Download these two archives from the
+[FAROX25 data record](https://doi.org/10.5281/zenodo.25491148):
+
+- `FAROX25_ABSGVEL_v1.0.zip`: final section velocities and matching hydrographic grids.
+- `FAROX25_VMP_v1.0.zip`: raw/decoded microstructure data and processed dissipation.
+
+Save them outside the repository, then install only the compact figure inputs:
 
 ```bash
-unzip -o /path/to/downloads/FAROX25_CTD_LADCP_v1.0.zip 'data/*' -d .
-unzip -o /path/to/downloads/FAROX25_VMP_processed_v1.0.zip 'data/*' -d .
+uv run python scripts/install_observations.py /path/to/downloads
 ```
 
-The first archive supplies processed sections (the analysis uses four FSC
-sections); the second supplies dissipation bins and station associations.
-Original raw recordings are optional and are not needed for normal reproduction.
+The installer checks file hashes before installing the required processed
+observations. It does not extract the large raw/decoded VMP recordings. Original
+CTD profiles (`.hex` and `.cnv`) and raw LADCP recordings are available in the
+other two observation archives; neither is needed for normal figure reproduction.
+
 The supplied multibeam section-bottom profiles are included directly in Git
 under provider permission. Model, external and multibeam inputs are separate
 from the FAROX-only observational deposit. See [data installation and provenance](data/README.md).
 `reference/inputs.json` specifies exact relative paths, sizes and SHA-256;
-run `preflight` after extraction to check release consistency.
+run `preflight` after installation to check release consistency.
 
 ## Reproduce
 
@@ -91,8 +96,8 @@ additional scientific diagnostics.
 
 Scientific definitions, averaging, uncertainty and geometry are documented in
 [methods](docs/methods.md); operational parameters are in `configs/`. Optional
-instrument/model processors are in `scripts/`, with original acquisition and
-converted-profile data available as separate downloads. Raw CTD conversion,
+instrument/model processors are in `scripts/`; original instrument recordings
+and settings are available from the observational dataset. Raw CTD conversion,
 LADCP inversion and ODAS conversion are upstream operations and are not
 performed by the normal analysis command. See [model data](docs/model_data.md)
 for the contents and limits of the compact model archive.
@@ -114,4 +119,3 @@ are distributed in this repository's `data/` ZIP, not at that DOI.
 
 Original code: [MIT](LICENSE). Original FAROX observations: [CC BY 4.0](data/LICENSE.md).
 Third-party observations/model data retain their own terms; see [license scope](LICENSES.md).
-Software and data attribution are collective and do not specify manuscript author order.
